@@ -23,10 +23,6 @@ python3 -m http.server 8000
 
 Интерактивные кейсы работают как демонстрационные прототипы. Авторизация в кейсе ЦИПР имитируется на клиентской стороне.
 
-## GitHub Pages
-
-Сайт опубликован на GitHub Pages из корня ветки `main`. Изменения в этой ветке автоматически обновляют опубликованную версию. [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-
 ## Материалы и источники
 
 - Шрифт JetBrains Mono — [Google Fonts](https://fonts.google.com/specimen/JetBrains+Mono).
