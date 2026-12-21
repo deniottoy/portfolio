@@ -25,7 +25,7 @@
 <div class="site-cursor" aria-hidden="true"></div>
 <div class="desktop-grid" aria-hidden="true"></div>
 <div class="frame">
-<header class="header"><a class="brand" href="#about-me" aria-label="Обо мне"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="28 18 319 164" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="miter"><path d="M 40 30 L 125 30 A 70 70 0 0 1 125 170 L 40 170 Z"/><circle cx="265" cy="100" r="70"/></g></svg></a><nav class="nav" aria-label="Навигация"><a href="#about-me">Обо мне</a><a href="#projects">Проекты</a></nav></header>
+<header class="header"><a class="brand" href="#about-me" aria-label="Обо мне"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="28 18 319 164" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="miter"><path d="M 40 30 L 125 30 A 70 70 0 0 1 125 170 L 40 170 Z"/><circle cx="265" cy="100" r="70"/></g></svg></a><nav class="nav" aria-label="Навигация"><a href="#about-me" aria-current="false"><span class="nav-label">Обо мне</span></a><a href="#projects" aria-current="location"><span class="nav-label">Проекты</span></a></nav></header>
 <main class="layout" id="about-me" data-project hidden aria-label="Обо мне">
   <section class="project" aria-label="Информация обо мне">
     <div class="panel">
@@ -411,5 +411,9 @@
   <span class="footer-role">UX/UI дизайнер со знанием AI</span>
 </footer>
 </div>
+<aside class="resize-notice" aria-label="Подсказка об изменении размера окна">
+  <p>Вы можете изменять окно, потянув за нижний правый угол окна сайта. В дальнейшем планирую сделать сайт как приложение.</p>
+  <button class="resize-notice-close" type="button" aria-label="Закрыть подсказку">X</button>
+</aside>
 <script src="assets/site.js"></script>
 </body></html>

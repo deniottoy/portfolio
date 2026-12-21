@@ -1,6 +1,11 @@
 const siteCursor = document.querySelector('.site-cursor');
 const hideSiteCursor = () => document.body.classList.remove('site-cursor-active');
 
+const resizeNotice = document.querySelector('.resize-notice');
+resizeNotice?.querySelector('.resize-notice-close')?.addEventListener('click', () => {
+  resizeNotice.hidden = true;
+});
+
 document.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || event.target.closest('iframe')) {
     hideSiteCursor();
@@ -169,6 +174,7 @@ const frame = document.querySelector('.frame');
 const projectPages = [...document.querySelectorAll('[data-project]')];
 const projectGrid = document.querySelector('#projects');
 const aboutPage = document.querySelector('#about-me');
+const navLinks = [...document.querySelectorAll('.nav a')];
 const aboutTitle = aboutPage.querySelector('.title');
 const aboutAvatar = aboutPage.querySelector('.about-avatar');
 const aboutCopy = aboutPage.querySelector('.project-copy');
@@ -378,6 +384,10 @@ for (const tab of aboutTabs) {
 
 function showPage() {
   const active = projectPages.find(page => '#' + page.id === location.hash);
+  const activeSection = active === aboutPage ? '#about-me' : '#projects';
+  for (const link of navLinks) {
+    link.setAttribute('aria-current', link.hash === activeSection ? 'location' : 'false');
+  }
   stopAboutToolsMarquee();
   aboutIconObserver.disconnect();
   for (const icon of aboutIcons) clearAboutIcon(icon);
