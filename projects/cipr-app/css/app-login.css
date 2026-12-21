@@ -1,0 +1,832 @@
+:root,
+[data-theme="dark"] {
+  --stage-bg-light: #e5e8ef;
+  --stage-bg: #050608;
+  --bezel-bg: #0d0f12;
+  --bezel-border: rgba(255, 255, 255, 0.14);
+  --bg: #0b0c0e;
+  --surface: #121418;
+  --surface-2: #181b21;
+  --glass: rgba(18, 20, 24, 0.88);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f4f5f7;
+  --muted: #98a0ad;
+  --danger: #ff5c5c;
+  --danger-bg: rgba(255, 92, 92, 0.12);
+  --shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  --kb-bg: rgba(24, 27, 34, 0.92);
+  --kb-key-bg: rgba(255, 255, 255, 0.14);
+  --kb-key-fn-bg: rgba(255, 255, 255, 0.07);
+  --kb-key-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="light"] {
+  --stage-bg: var(--stage-bg-light);
+  --bezel-bg: #16181d;
+  --bezel-border: rgba(15, 23, 42, 0.22);
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --surface-2: #f6f8fa;
+  --glass: rgba(255, 255, 255, 0.92);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --text: #111827;
+  --muted: #5b6472;
+  --danger: #dc2626;
+  --danger-bg: rgba(220, 38, 38, 0.1);
+  --shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+  --kb-bg: rgba(209, 213, 221, 0.94);
+  --kb-key-bg: #ffffff;
+  --kb-key-fn-bg: rgba(173, 179, 190, 0.78);
+  --kb-key-shadow: 0 1px 0 rgba(15, 23, 42, 0.28);
+}
+
+[data-portfolio-embedded] {
+  --stage-bg: var(--stage-bg-light);
+}
+
+:root,
+[data-accent="lime"] {
+  --accent: #b8ff2c;
+  --accent-fg: #0b0c0e;
+  --accent-soft: rgba(184, 255, 44, 0.14);
+  --accent-text: #b8ff2c;
+}
+
+[data-theme="light"][data-accent="lime"],
+[data-theme="light"] {
+  --accent-soft: rgba(132, 204, 0, 0.18);
+  --accent-text: #4d7c0f;
+}
+
+[data-accent="blue"] {
+  --accent: #3b82f6;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-text: #3b82f6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--stage-bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Внешняя сцена и корпус смартфона iPhone */
+.device-stage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--stage-bg);
+}
+
+.phone-frame {
+  width: 393px;
+  max-width: 100%;
+  height: 852px;
+  max-height: calc(100vh - 48px);
+  background: var(--bg);
+  border-radius: 52px;
+  border: 10px solid var(--bezel-bg);
+  box-shadow:
+    0 0 0 1.5px var(--bezel-border),
+    0 34px 80px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* iOS Status Bar & Dynamic Island */
+.phone-status-bar {
+  height: 46px;
+  padding: 12px 24px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+  user-select: none;
+  z-index: 20;
+}
+
+.status-time {
+  letter-spacing: -0.02em;
+}
+
+.dynamic-island {
+  width: 112px;
+  height: 30px;
+  border-radius: 999px;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.status-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.signal-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 10px;
+}
+
+.signal-bars i {
+  display: block;
+  width: 2.5px;
+  background: var(--text);
+  border-radius: 1px;
+}
+
+.signal-bars i:nth-child(1) { height: 4px; }
+.signal-bars i:nth-child(2) { height: 6px; }
+.signal-bars i:nth-child(3) { height: 8px; }
+.signal-bars i:nth-child(4) { height: 10px; }
+
+.status-battery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #b8ff2c;
+  color: #0b0c0e;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Внутренний прокручиваемый экран смартфона */
+.phone-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 6px 16px 0;
+  transition: padding-bottom 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.phone-screen::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-frame.kb-open .phone-screen {
+  padding-bottom: 278px;
+}
+
+.phone-frame.kb-open .home-indicator-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Шапка внутри смартфона */
+.app-login-topbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 4px 2px 10px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .brand-mark {
+  border-color: var(--border-strong);
+}
+
+.brand-mark svg {
+  width: 19px;
+  height: 19px;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .seg-btn.active {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot.lime {
+  background: #a3ff12;
+}
+
+.dot.blue {
+  background: #0a84ff;
+}
+
+/* Основная карточка входа */
+.app-login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 10px;
+}
+
+.login-card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.tz-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  letter-spacing: 0.02em;
+}
+
+.tz-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.login-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.login-subtitle {
+  margin: 0 0 16px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.auth-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 8px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.auth-mode-btn:hover {
+  color: var(--text);
+}
+
+.auth-mode-btn.active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+
+.field-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.field-input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11.5px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.field-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.pass-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pass-wrap .field-input {
+  padding-right: 38px;
+}
+
+.btn-eye {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 7px;
+}
+
+.btn-eye:hover {
+  color: var(--text);
+  background: var(--border);
+}
+
+.code-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.code-input-row .field-input {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.16em;
+}
+
+.btn-send-code {
+  flex-shrink: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 10px 10px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-send-code:hover:not(:disabled) {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.btn-send-code:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.login-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 2px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.12s ease;
+}
+
+.btn-submit:hover {
+  opacity: 0.92;
+}
+
+.btn-submit:active {
+  transform: scale(0.99);
+}
+
+.card-footer-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-portal-link {
+  font-size: 10.5px;
+  color: var(--muted);
+  transition: color 0.18s ease;
+}
+
+.back-portal-link:hover {
+  color: var(--accent-text);
+}
+
+/* Нижняя полоска iOS Home Indicator */
+.home-indicator-bar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease;
+}
+
+.home-indicator {
+  width: 134px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--text);
+  opacity: 0.28;
+}
+
+/* ==========================================
+   ЭКРАННАЯ КЛАВИАТУРА iOS 27.0 (LIQUID GLASS)
+   ========================================== */
+.ios-keyboard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--kb-bg);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 22px 22px 0 0;
+  padding: 6px 5px 6px;
+  z-index: 50;
+  visibility: hidden;
+  transform: translateY(105%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.28s;
+  user-select: none;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.45);
+}
+
+.phone-frame.kb-open .ios-keyboard {
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.ios-kb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 2px 4px 7px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 7px;
+}
+
+.ios-kb-suggestions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+
+.ios-kb-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-kb-chip {
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--kb-key-fn-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ios-kb-chip:active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.ios-kb-done {
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--accent-text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ios-kb-alpha {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ios-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ios-key {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: var(--kb-key-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'JetBrains Mono', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--kb-key-shadow);
+  transition: transform 0.06s ease, background 0.1s ease;
+}
+
+.ios-key:active {
+  transform: scale(0.94);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.ios-key-fn {
+  flex: 1.35;
+  background: var(--kb-key-fn-bg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ios-key-fn.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.ios-key-space {
+  flex: 4.2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ios-key-return {
+  flex: 1.85;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Цифровой блок (Numpad для 6-значного кода) */
+.ios-kb-numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 4px;
+}
+
+.ios-num-key {
+  height: 40px;
+  border-radius: 9px;
+  border: none;
+  background: var(--kb-key-bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'JetBrains Mono', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--kb-key-shadow);
+}
+
+.ios-num-key span {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.ios-num-key small {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.ios-num-key:active {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.ios-num-del {
+  background: transparent;
+  box-shadow: none;
+  font-size: 17px;
+}
+
+.ios-kb-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 2px;
+}
+
+.ios-kb-mic {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.ios-kb-os-tag {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* Полноэкранный режим на реальных мобильных устройствах */
+@media (max-width: 440px) {
+  .device-stage {
+    padding: 0;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}

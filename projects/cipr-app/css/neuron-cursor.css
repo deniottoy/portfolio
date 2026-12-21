@@ -1,0 +1,46 @@
+.neuron-cursor {
+  --neuron-accent: var(--accent, #B8FF2C);
+  --neuron-line: color-mix(in srgb, var(--neuron-accent) 50%, #35434F);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.neuron-cursor::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 38% 35%, #FFFFFF, var(--neuron-accent) 65%);
+  border: 1px solid var(--neuron-line);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 55%), 0 0 5px 2px var(--neuron-accent), 0 0 12px 3px color-mix(in srgb, var(--neuron-accent) 48%, transparent);
+}
+
+.neuron-cursor-host {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.neuron-cursor-active,
+  body.neuron-cursor-active * {
+    cursor: none !important;
+  }
+
+  body.neuron-cursor-active .neuron-cursor-host,
+  body.neuron-cursor-active .neuron-cursor-host .neuron-cursor {
+    display: block;
+  }
+}

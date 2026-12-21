@@ -1,0 +1,1754 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="projects/scrollbars.css">
+<link rel="stylesheet" href="projects/cipr-app/css/neuron-cursor.css">
+<script defer src="projects/cipr-app/js/neuron-cursor.js"></script>
+<style>
+:root { --gap: 6px; --header-height: 80px; --footer-height: 56px; --project-panel-width: 360px; --paper: #E9EAE3; --black: #282827; --gray: #464646; --yellow: #FBD889; --amber: #DB9435; }
+:root {
+  --lottery-paper: #F2F6FA;
+  --lottery-ink: #060A19;
+  --lottery-shade: #171A26;
+  --lottery-purple: #7028F5;
+  --lottery-lavender: #BCA4FF;
+  --moex-paper: #FFFFFF;
+  --moex-ink: #131316;
+  --moex-stage: #ECEDEF;
+  --moex-accent: #FF0508;
+  --ingrad-paper: #FFFFFF;
+  --ingrad-ink: #10181E;
+  --ingrad-accent: #FDC50A;
+  --cipr-paper: #FFFFFF;
+  --cipr-stage: #050608;
+  --cipr-light-stage: #E5E8EF;
+  --cipr-ink: #0B0C0E;
+  --cipr-accent: #B8FF2C;
+  --cipr-accent-ink: #0B0C0E;
+  --neo-paper: #F6F6F6;
+  --neo-ink: #333333;
+  --neo-surface: #404040;
+  --neo-accent: #FFCB66;
+  --neo-highlight: #FFF8E0;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; }
+body { margin: 0; height: 100dvh; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: #282827; color: var(--black); font-family: 'JetBrains Mono', monospace; }
+.desktop-grid {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-auto-rows: 32px;
+  overflow: hidden;
+  background: rgb(from var(--yellow) r g b / 20%);
+  gap: 1px;
+}
+.desktop-grid span {
+  background: var(--black);
+  transition: background-color 200ms ease;
+}
+.desktop-grid span:hover { background: var(--gray); }
+@media (prefers-reduced-motion: reduce) {
+  .desktop-grid span { transition: none; }
+}
+.frame { position: relative; container-type: inline-size; width: 100%; height: 100%; min-width: 320px; min-height: 320px; max-width: 100%; max-height: 100%; resize: both; padding: var(--gap); overflow: hidden; background: #282827; }
+@media (width > 900px) {
+  .frame { max-width: min(100%, 1440px); max-height: min(100%, 900px); }
+}
+.header, .footer {
+  --left-inset: 30px;
+  --right-inset: 30px;
+}
+.header { position: sticky; top: 0; z-index: 10; height: var(--header-height); background: var(--paper); display: flex; align-items: stretch; justify-content: space-between; }
+.brand { display: flex; align-items: center; padding: 0 var(--left-inset); color: inherit; text-decoration: none; }
+.brand-mark {
+  width: 64px;
+  height: 32px;
+  color: var(--black);
+}
+.nav { display: flex; align-items: stretch; }
+.nav a { color: inherit; text-decoration: none; display: flex; align-items: center; padding: 0 20px; font-size: 14px; font-weight: 800; text-transform: uppercase; }
+.nav a:last-child { padding: 0 var(--right-inset); }
+.footer {
+  width: 100%;
+  height: var(--footer-height);
+  background: transparent;
+  color: var(--paper);
+  margin-top: var(--gap);
+  padding-inline: var(--left-inset) var(--right-inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.footer-copyright { flex-shrink: 0; white-space: nowrap; }
+.footer-role { min-width: 0; text-align: right; }
+#projects[hidden] + .footer { display: none; }
+.layout, .projects-grid {
+  height: calc(100% - var(--header-height) - var(--gap));
+  margin-top: var(--gap);
+}
+.projects-grid {
+  height: calc(100% - var(--header-height) - var(--footer-height) - 2 * var(--gap));
+}
+.layout { display: grid; grid-template-columns: var(--project-panel-width) minmax(0, 1fr); gap: var(--gap); }
+.project { height: 100%; position: static; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; }
+.project-code { flex: 0 0 21%; display:flex; align-items:center; padding: 0 9%; color: var(--yellow); font-size: clamp(70px, 8.5vw, 170px); font-weight: 900; line-height: .8; letter-spacing: -.08em; }
+.panel { flex: 1; min-height: 320px; background: var(--paper); display: flex; flex-direction: column; }
+.title { min-height: 37%; display: flex; align-items: center; padding: 30px 9%; }
+[data-project]:not(#about-me) .title { min-height: 0; padding-bottom: calc(3 * var(--gap)); }
+h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-title-max, 42px)); line-height: 1.06; font-weight: 400; text-transform: uppercase; overflow-wrap: anywhere; }
+#project { --project-title-max: 40px; }
+.details { flex: 1; position: relative; display: flex; flex-direction: column; padding: 0 9%; }
+.project-copy {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.project-copy p, .project-copy h2 { margin: 0; }
+.project-copy h2 { font-size: inherit; font-weight: 800; text-transform: uppercase; }
+[data-project]:not(#about-me) .project-copy > p + h2 { margin-top: calc(3 * var(--gap)); }
+.project-copy ol {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding-inline-start: 1.8em;
+}
+.about-avatar {
+  display: block;
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--black);
+  object-fit: cover;
+}
+#about-me { --about-tab-gap: calc(5 * var(--gap)); }
+#about-me .title {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: var(--about-tab-gap);
+  padding-bottom: calc(6 * var(--gap));
+  gap: var(--about-tab-gap);
+}
+.about-view-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--black);
+}
+.about-view-tabs button {
+  min-height: 28px;
+  border: 0;
+  background: var(--paper);
+  color: var(--black);
+  padding: 0 calc(2 * var(--gap));
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.about-view-tabs button + button { border-left: 1px solid var(--black); }
+.about-view-tabs button[aria-selected="true"] { background: var(--black); color: var(--paper); }
+.about-view-tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+#about-me .project-copy { font-size: 16px; margin-bottom: 0; }
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: var(--about-avatar-gap, 30px) 0 calc(4 * var(--gap));
+  padding: 0;
+  list-style: none;
+}
+.about-tags li {
+  border: 1px solid var(--black);
+  background: var(--paper);
+  color: var(--black);
+  padding: var(--gap) calc(2 * var(--gap));
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-tags li:hover { background: var(--black); color: var(--paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-tags li { transition: none; }
+}
+.placeholder-link { background: var(--yellow); border: 1px solid; display: flex; width: min(100%, 290px); height: 56px; margin-top: 28px; align-items: center; font-size: 14px; font-weight: 800; text-transform: uppercase; }
+.placeholder-link span:first-child { flex: 1; padding: 0 18px; }
+.placeholder-link span:last-child { border-left: 1px solid; width: 55px; height: 100%; display: grid; place-items: center; font-size: 24px; }
+#about-me .about-download {
+  width: 100%;
+  height: 56px;
+  flex: 0 0 56px;
+  margin: auto 0 calc(4 * var(--gap));
+  padding: 0 calc(3 * var(--gap));
+  justify-content: center;
+  color: var(--black);
+  font-family: inherit;
+  font-size: 14px;
+}
+#about-me .details:has(.about-download) .bottom-nav { margin-top: 0; }
+.explore { margin: 0; text-align: center; font-size: 12px; text-transform: uppercase; font-weight: 800; }
+.bottom-nav { margin: auto -11% 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; overflow: clip; }
+.page-arrow { position: relative; flex: 0 0 64px; width: 64px; height: 56px; border: 0; border-radius: 28px; background: #000; color: #fff; display: grid; place-items: center; cursor: pointer; transition: flex-basis 200ms ease, width 200ms ease; }
+.page-arrow:hover, .page-arrow:focus-visible { flex-basis: 80px; width: 80px; }
+.page-arrow:first-child { justify-self: start; margin-left: -32px; }
+.page-arrow:last-child { justify-self: end; margin-right: -32px; }
+.page-arrow svg { position: absolute; width: 24px; height: 24px; transition: transform 200ms ease; }
+.page-arrow:first-child svg { left: 44px; }
+.page-arrow:last-child svg { right: 44px; }
+.page-arrow:first-child:hover svg, .page-arrow:first-child:focus-visible svg { transform: translateX(-8px); }
+.page-arrow:last-child:hover svg, .page-arrow:last-child:focus-visible svg { transform: translateX(8px); }
+@media (prefers-reduced-motion: reduce) { .page-arrow, .page-arrow svg { transition: none; } }
+.explore small { display: block; font-size: 12px; font-weight: 400; text-transform: none; margin-top: 5px; }
+[data-project]:not(#about-me) .explore, [data-project]:not(#about-me) .explore small { font-size: 13px; }
+.media { min-width: 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--gap); }
+.media-block { background: var(--gray); min-height: 100%; display: grid; place-items: center; color: var(--paper); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.media-block:nth-child(even) { background: var(--amber); color: var(--black); }
+.about-media {
+  background: var(--paper);
+  color: var(--black);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-content: start;
+  align-items: start;
+  gap: calc(4 * var(--gap));
+  padding: 30px calc(var(--project-panel-width) * .09);
+}
+.about-main { min-width: 0; max-width: 700px; }
+.about-main.about-puzzle { clip-path: var(--puzzle-clip, inset(100%)); }
+.about-content {
+  min-width: 0;
+  max-width: 700px;
+  display: grid;
+  gap: calc(6 * var(--gap));
+  font-size: clamp(14px, 1.35cqw, 16px);
+  line-height: 1.5;
+}
+.about-content p, .about-content h2, .about-content ul { margin: 0; }
+.about-content h2 {
+  font-size: inherit;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.about-more-work, .about-contacts {
+  display: grid;
+  gap: calc(3 * var(--gap));
+}
+.about-work-links {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: calc(4 * var(--gap));
+}
+.about-work-links a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.about-work-links img {
+  display: block;
+  width: 148px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.about-work-link-list {
+  display: grid;
+  gap: var(--gap);
+}
+.about-contact-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--gap) calc(4 * var(--gap));
+  margin: 0;
+}
+.about-contact-list dd { margin: 0; overflow-wrap: anywhere; }
+.about-contact-list a { color: inherit; text-underline-offset: 3px; }
+.about-timeline {
+  display: grid;
+  gap: calc(6 * var(--gap));
+  margin: 0;
+  padding: 0 0 0 calc(4 * var(--gap));
+  border-left: 1px solid var(--black);
+  list-style: none;
+}
+.about-timeline > li {
+  position: relative;
+  display: grid;
+  gap: var(--gap);
+}
+.about-timeline > li::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: calc(-4 * var(--gap) - 6px);
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--black);
+  background: var(--yellow);
+}
+.about-timeline-period { font-size: 12px; font-weight: 800; }
+.about-timeline h3 { margin: 0; font-size: inherit; font-weight: 800; text-transform: uppercase; }
+.about-timeline h3 a { color: inherit; text-underline-offset: 3px; }
+.about-timeline-duties {
+  display: grid;
+  gap: var(--gap);
+  padding-inline-start: 1.5em;
+  list-style: disc;
+}
+.about-tools {
+  --tools-fade-direction: to bottom;
+  position: sticky;
+  top: 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  mask-image: linear-gradient(var(--tools-fade-direction), transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+.about-tools-track {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--gap));
+}
+.about-tool-logos {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3 * var(--gap));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.about-tool-logos li {
+  width: 40px;
+  height: 40px;
+}
+.about-tool-logos .about-tool-figma { padding: 2px; }
+.about-tool-logos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-tools { mask-image: none; }
+  .about-tool-logos-copy { display: none; }
+}
+.about-activity-cards {
+  display: grid;
+  gap: calc(2 * var(--gap));
+  padding: 0;
+  list-style: none;
+}
+.about-activity-cards li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  align-items: start;
+  gap: calc(4 * var(--gap));
+  overflow-wrap: anywhere;
+}
+.about-activity-icon {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+  filter: url(#about-icon-color);
+}
+.about-icon-flow { --icon-image: url('projects/about-me/icons/user-flows.png'); }
+.about-icon-check { --icon-image: url('projects/about-me/icons/compliance.png'); }
+.about-icon-ai { --icon-image: url('projects/about-me/icons/ai-design.png'); }
+.about-icon-editor { --icon-image: url('projects/about-me/icons/editor.png'); }
+.about-activity-icon::before,
+.about-activity-icon::after {
+  position: absolute;
+  inset: 0;
+  background: var(--icon-image) center / contain no-repeat;
+  pointer-events: none;
+}
+.about-activity-icon::before { content: ''; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-activity-icon.is-icon-animating::before,
+  .about-activity-icon.is-icon-animating::after {
+    animation-duration: 900ms;
+    animation-delay: var(--icon-delay, 0ms);
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: both;
+  }
+  .about-icon-flow.is-icon-animating::before { animation-name: about-flow-dim; }
+  .about-icon-flow.is-icon-animating::after {
+    content: '';
+    animation-name: about-flow-reveal;
+  }
+  .about-icon-check.is-icon-animating::before {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 28% 41%, 72% 41%, 72% 75%, 28% 75%, 28% 41%, 0 0);
+  }
+  .about-icon-check.is-icon-animating::after {
+    content: '';
+    clip-path: inset(41% 28% 25% 28%);
+    animation-name: about-check-reveal;
+  }
+  .about-icon-ai.is-icon-animating::before {
+    clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 52%, 52% 52%);
+  }
+  .about-icon-ai.is-icon-animating::after {
+    content: '';
+    clip-path: inset(0 48% 48% 0);
+    transform-origin: 30% 30%;
+    animation-name: about-ai-pulse;
+  }
+  .about-icon-editor.is-icon-animating::before {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 62% 58%, 94% 72%, 94% 100%, 60% 100%, 62% 58%, 0 0);
+  }
+  .about-icon-editor.is-icon-animating::after {
+    content: '';
+    clip-path: polygon(62% 58%, 94% 72%, 94% 100%, 60% 100%);
+    animation-name: about-editor-blink;
+  }
+  @keyframes about-flow-dim {
+    0%, 100% { opacity: 1; }
+    40%, 65% { opacity: .55; }
+  }
+  @keyframes about-flow-reveal {
+    0% { opacity: 0; clip-path: inset(0 100% 0 0); }
+    35% { opacity: .6; }
+    75% { opacity: .7; clip-path: inset(0); }
+    100% { opacity: 0; clip-path: inset(0); }
+  }
+  @keyframes about-check-reveal {
+    0%, 100% { opacity: 1; }
+    40% { opacity: .35; }
+  }
+  @keyframes about-ai-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  @keyframes about-editor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
+  }
+}
+@container (max-width: 900px) {
+ .layout { overflow-y: auto; align-content: start; }
+ .media { overflow: visible; }
+ .layout { grid-template-columns: 1fr; }
+ #about-me.layout { grid-template-rows: auto max-content; }
+ #about-me .about-media { overflow: visible; }
+ .project { position: static; height: auto; overflow: visible; }
+ .project-code { display: none; }
+ .panel { min-height: 345px; }
+ .title { min-height: 122px; padding: 30px 5%; }
+ h1 { font-size: clamp(27px,4.2cqw,var(--project-title-max,42px)); }
+ .details { min-height: 220px; padding: 0 5%; }
+ .placeholder-link { height: 36px; width: 175px; margin-top: 44px; font-size: 11px; }
+ .placeholder-link span:first-child { padding: 0 10px; }
+ .placeholder-link span:last-child { width: 34px; font-size: 18px; }
+ .bottom-nav { margin: auto -6% 32px; }
+ .media-block { min-height: 75cqw; }
+ #about-me .panel {
+   --about-side-inset: 5cqw;
+   --about-tab-gap: calc(6 * var(--gap));
+   display: grid;
+   grid-template-columns: 120px minmax(0, 1fr);
+   column-gap: calc(3 * var(--gap));
+   align-content: start;
+   align-items: start;
+   padding: var(--about-tab-gap) var(--about-side-inset) 0;
+ }
+ #about-me .title, #about-me .details { display: contents; }
+ .about-view-tabs { grid-column: 1 / -1; margin-bottom: var(--about-tab-gap); }
+ .about-avatar { grid-column: 1; width: 100%; height: auto; aspect-ratio: 1; }
+ #about-me .project-copy { grid-column: 2; align-self: center; }
+ .about-tags, #about-me .about-download, #about-me .bottom-nav { grid-column: 1 / -1; }
+ #about-me .bottom-nav { margin: 0 calc(-1 * var(--about-side-inset)) 32px; }
+ .about-media {
+   grid-template-columns: minmax(0, 1fr);
+   gap: calc(6 * var(--gap));
+   padding: 30px 5cqw;
+ }
+ .about-tools {
+   --tools-fade-direction: to right;
+   position: static;
+   width: 100%;
+   height: 40px;
+   overflow: auto hidden;
+ }
+ .about-tools-track, .about-tool-logos { flex-direction: row; }
+ .about-tools-track { width: max-content; }
+ .about-tool-logos { flex: none; }
+}
+@container (max-width: 520px) {
+  .header, .footer { --left-inset: 15px; --right-inset: 12px; }
+  .nav a { padding: 0 10px; }
+}
+@container (901px <= width <= 1100px) {
+  .project-copy { font-size: 12px; }
+}
+@media (max-width: 900px) { .frame { min-width: 0; min-height: 0; resize: none; } }
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(96px, 1fr);
+  gap: var(--gap);
+  overflow: auto;
+}
+.project-tile {
+  --tile-padding: clamp(12px, 4cqw, 24px);
+  background: var(--paper);
+  color: var(--yellow);
+  padding: var(--tile-padding);
+  font-size: clamp(36px, 5cqw, 80px);
+  font-weight: 800;
+}
+[hidden] { display: none !important; }
+[data-project] { overflow-x: clip; }
+.media { overflow-x: hidden; }
+.frame.project-transition [data-project]:not([hidden]),
+.frame.project-transition #projects:not([hidden]) {
+  view-transition-name: project-puzzle;
+}
+::view-transition-old(root) { animation: none; opacity: 0; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(project-puzzle) {
+  animation: none;
+  opacity: 0;
+}
+::view-transition-new(project-puzzle) {
+  animation: puzzle-hold 1250ms linear both;
+  clip-path: var(--puzzle-clip, inset(100%));
+}
+.projects-grid.initial-puzzle { clip-path: var(--puzzle-clip, inset(100%)); }
+@keyframes puzzle-hold {
+  from, to { opacity: 1; }
+}
+.project-tile[href] { text-decoration: none; }
+.project-tile[href]:focus-visible { outline: 2px solid var(--black); outline-offset: -2px; }
+.cover-tile {
+  --cover-surface: #030303;
+  --cover-accent: #FFD54F;
+}
+.project-tile.cover-tile {
+  --cover-assembly: 600ms;
+  position: relative;
+  overflow: clip;
+  background: var(--cover-surface) var(--cover-image) center / cover no-repeat;
+}
+.psa-tile {
+  --cover-image: url("cover/psa.png");
+}
+.lottery-tile {
+  --cover-surface: var(--lottery-ink);
+  --cover-accent: var(--lottery-purple);
+  --cover-muted: var(--lottery-shade);
+  --cover-focus: var(--lottery-lavender);
+  --cover-image: url("cover/lottery.png");
+}
+.moex-tile {
+  --cover-image: url("cover/moex.png");
+  --cover-piece-accent: #FF0508;
+}
+.ingrad-tile {
+  --cover-image: url("cover/ingrad.png");
+  --cover-piece-accent: var(--ingrad-accent);
+}
+.cipr-tile {
+  --cover-image: url("cover/cipr.png");
+  --cover-surface: var(--cipr-stage);
+  --cover-accent: #B8FF2C;
+}
+.neo-tile {
+  --cover-image: url("cover/neo-design-system.png");
+  --cover-surface: var(--neo-ink);
+  --cover-muted: var(--neo-surface);
+  --cover-accent: var(--neo-highlight);
+}
+.cover-tile-cover {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--gap);
+  padding: var(--tile-padding);
+  opacity: var(--cover-cover-opacity, 1);
+}
+.lottery-tile .cover-tile-cover {
+  text-shadow: 0 1px 3px var(--cover-surface), 0 0 3px var(--cover-surface);
+}
+.cover-tile-number { container-type: size; }
+.cover-tile-number > span { display: block; font-size: clamp(12px, 75cqh, 1em); }
+.cover-tile-caption { font-size: 12px; }
+.cover-tile.is-cover-revealed {
+  --cover-cover-opacity: 0;
+  --cover-piece-reveal: cover-piece-in;
+  --cover-copy-reveal: cover-copy-in;
+}
+.cover-tile[href]:focus-visible { outline: none; }
+.cover-tile:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  outline: 2px solid var(--cover-focus, var(--cover-accent));
+  outline-offset: -2px;
+}
+.cover-tile-cover, .cover-tile-pieces, .cover-tile-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.cover-tile-pieces {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 1), var(--square-size));
+  grid-auto-rows: var(--square-size);
+}
+.cover-tile-pieces > span {
+  --cover-flash: var(--cover-muted, var(--gray));
+  background: var(--cover-surface);
+  opacity: 0;
+  animation: var(--cover-piece-reveal, none) 240ms ease-out var(--piece-delay) both;
+}
+.cover-tile-pieces > span:nth-child(11n + 4) { --cover-flash: var(--cover-piece-accent, var(--cover-accent)); }
+@keyframes cover-piece-in {
+  from { opacity: 0; scale: .75; }
+  42% { opacity: 1; background: var(--cover-flash); }
+  to { opacity: 1; scale: 1; }
+}
+.cover-tile-copy {
+  container-type: size;
+  display: grid;
+  color: #FAFAFA;
+  opacity: 0;
+  animation: var(--cover-copy-reveal, none) var(--cover-assembly) ease-out both;
+}
+@keyframes cover-copy-in {
+  from, 99% { background-color: transparent; }
+  to { opacity: 1; background-color: var(--cover-surface); }
+}
+.cover-tile-text {
+  display: grid;
+  align-content: center;
+  gap: var(--gap);
+  padding: clamp(10px, 6cqw, 24px);
+}
+.cover-tile-title { font-size: clamp(14px, 6cqw, 26px); line-height: 1.1; text-wrap: balance; }
+.cover-tile-description { font-size: clamp(12px, 3.6cqw, 16px); line-height: 1.3; font-weight: 400; }
+@container (max-height: 135px) {
+  .cover-tile-text { padding: 8px 12px; }
+  .cover-tile-title { font-size: 15px; }
+  .cover-tile-description { font-size: 12px; line-height: 1.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover-tile-copy, .cover-tile-pieces > span { animation-duration: 0ms; animation-delay: 0ms; }
+}
+@container (max-width: 620px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(calc((100cqw - var(--gap)) / 2), 1fr);
+  }
+}
+@container (max-width: 340px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: minmax(100cqw, 1fr);
+  }
+}
+.frame:has(#project:not([hidden])) {
+  --paper: #EEEEEE;
+  --black: #212121;
+  --yellow: #FFD54F;
+  background: #030303;
+  color: var(--black);
+}
+#project .page-arrow { background: var(--black); color: #FAFAFA; }
+body:has(#project-02:not([hidden])) {
+  --paper: var(--lottery-paper);
+  --black: var(--lottery-ink);
+  --gray: var(--lottery-shade);
+  --yellow: var(--lottery-purple);
+  --cursor-on-dark: var(--lottery-lavender);
+  --cursor-on-light: var(--yellow);
+  background: var(--black);
+}
+.frame:has(#project-02:not([hidden]), #project-03:not([hidden]), #project-04:not([hidden])) { background: var(--black); }
+#project-02 .project-code { color: var(--lottery-lavender); }
+#project-02 .panel, #project-04 .panel { background: var(--black); color: var(--paper); }
+#project-02 .page-arrow { background: var(--yellow); color: var(--paper); }
+body:has(#project-03:not([hidden])) {
+  --paper: var(--moex-paper);
+  --black: var(--moex-ink);
+  --gray: var(--moex-stage);
+  --yellow: var(--moex-accent);
+  --cursor-on-dark: var(--moex-accent);
+  --cursor-on-light: var(--moex-ink);
+  background: var(--black);
+}
+#project-03 .page-arrow { background: var(--moex-accent); color: var(--moex-paper); }
+body:has(#project-04:not([hidden])) {
+  --paper: var(--ingrad-paper);
+  --black: var(--ingrad-ink);
+  --gray: #3F454C;
+  --yellow: var(--ingrad-accent);
+  --cursor-on-dark: var(--ingrad-accent);
+  --cursor-on-light: var(--ingrad-ink);
+  background: var(--black);
+}
+#project-04 .page-arrow { background: var(--yellow); color: var(--black); }
+body:has(#project-05:not([hidden])) {
+  --paper: var(--cipr-paper);
+  --black: var(--cipr-ink);
+  --gray: #181B21;
+  --yellow: var(--cipr-accent);
+  --cursor-on-dark: var(--cipr-accent);
+  --cursor-on-light: var(--cipr-ink);
+  background: var(--cipr-stage);
+}
+.frame:has(#project-05:not([hidden])) { background: var(--cipr-stage); }
+#project-05 .page-arrow { background: var(--yellow); color: var(--cipr-accent-ink); }
+#project-05 .bottom-nav {
+  grid-template-columns: minmax(48px, 1fr) minmax(0, max-content) minmax(48px, 1fr);
+}
+#project-05 .explore small { text-wrap: balance; }
+body:has(#project-06:not([hidden])) {
+  --paper: var(--neo-paper);
+  --black: var(--neo-ink);
+  --gray: var(--neo-surface);
+  --yellow: var(--neo-accent);
+  --cursor-on-dark: var(--neo-accent);
+  --cursor-on-light: var(--neo-ink);
+  background: var(--black);
+}
+.frame:has(#project-06:not([hidden])) { background: var(--neo-ink); }
+#project-06 .panel { background: var(--neo-surface); color: var(--neo-paper); }
+#project-06 .page-arrow { background: var(--neo-accent); color: var(--neo-ink); }
+.case-media { overflow: hidden; }
+.psa-media, .psa-frame { background: #030303; }
+.lottery-media { background: var(--paper); }
+.moex-media { position: relative; background: var(--moex-stage); }
+.moex-media .case-frame { position: absolute; inset: 0 auto auto 0; transform-origin: top left; }
+.ingrad-media { background: var(--ingrad-ink); }
+.cipr-media { background: var(--cipr-light-stage); overflow-y: auto; }
+.neo-media { background: var(--neo-ink); }
+.case-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.cipr-media .case-frame {
+  height: max(100%, var(--cipr-stage-height, 100%));
+  flex-shrink: 0;
+}
+@container (max-width: 900px) {
+  .case-frame { height: 75dvh; }
+  .moex-media { height: auto; aspect-ratio: 4 / 3; }
+  #project-05.layout { grid-template-rows: auto 100%; }
+  .cipr-media { overflow: hidden; }
+  .cipr-media .case-frame { height: 100%; }
+}
+.site-cursor {
+  display: none;
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 20;
+  width: 16px;
+  height: 16px;
+  background: var(--cursor-on-dark, #FBD889);
+  pointer-events: none;
+}
+.site-cursor.is-on-light { background: var(--cursor-on-light, #464646); }
+body:has(#project-05:not([hidden])) .site-cursor { background: transparent; }
+body:has(#project-05:not([hidden])) .site-cursor .neuron-cursor {
+  --neuron-accent: var(--cipr-accent);
+  display: block;
+}
+body:has(.lottery-tile:hover) .site-cursor { background: var(--lottery-lavender); }
+@media (hover: hover) and (pointer: fine) {
+  .site-cursor-active,
+  .site-cursor-active * { cursor: none; }
+  .site-cursor-active .site-cursor { display: block; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position: absolute">
+  <defs>
+    <filter id="about-icon-color" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feFlood style="flood-color: var(--black)" result="icon-color"/>
+      <feComposite in="icon-color" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+<div class="site-cursor" aria-hidden="true"></div>
+<div class="desktop-grid" aria-hidden="true"></div>
+<div class="frame">
+<header class="header"><a class="brand" href="#about-me" aria-label="Обо мне"><svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="28 18 319 164" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="20" stroke-linejoin="miter"><path d="M 40 30 L 125 30 A 70 70 0 0 1 125 170 L 40 170 Z"/><circle cx="265" cy="100" r="70"/></g></svg></a><nav class="nav" aria-label="Навигация"><a href="#about-me">Обо мне</a><a href="#projects">Проекты</a></nav></header>
+<main class="layout" id="about-me" data-project hidden aria-label="Обо мне">
+  <section class="project" aria-label="Информация обо мне">
+    <div class="panel">
+      <div class="title">
+        <div class="about-view-tabs" role="tablist" aria-label="Раздел обо мне">
+          <button type="button" role="tab" id="about-profile-tab" aria-selected="true" aria-controls="about-profile">Обо мне</button>
+          <button type="button" role="tab" id="about-experience-tab" aria-selected="false" aria-controls="about-experience" tabindex="-1">Опыт работы</button>
+        </div>
+        <img class="about-avatar" src="photo/photo-my.png?v=3" alt="Наталья Тюляндина" width="200" height="200">
+      </div>
+      <div class="details">
+        <div class="project-copy">
+          <h2>Тюляндина Наталья</h2>
+          <p>UX/UI дизайнер со знанием AI</p>
+        </div>
+        <ul class="about-tags" aria-label="Навыки" role="list">
+          <li>UX</li>
+          <li>UI</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JS</li>
+          <li>PYTHON</li>
+          <li>AI-PROTOTYPE</li>
+          <li>SDD</li>
+          <li>OPENSPEC</li>
+          <li>JTBD</li>
+          <li>CJM</li>
+          <li>Mind Map</li>
+          <li>USER FLOW</li>
+          <li>BNPM</li>
+          <li>PERSON</li>
+        </ul>
+        <!-- <button type="button" class="placeholder-link about-download" disabled>Скачать портфолио</button> -->
+        <div class="bottom-nav">
+          <a class="page-arrow" href="#projects" aria-label="Все проекты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a>
+          <div class="explore">Проекты<small>Посмотреть работы</small></div>
+          <a class="page-arrow" href="#project" aria-label="Проект 01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="media about-media" aria-label="Материалы обо мне">
+    <div class="about-main">
+      <article class="about-content" id="about-profile" role="tabpanel" aria-labelledby="about-profile-tab" tabindex="0">
+        <p>Проектирую интерфейсы для B2B SaaS, финтех-платформ и инструментов для юридических лиц. Помогаю командам превращать сложные бизнес-процессы в понятные продукты, с которыми комфортно работать каждый день.</p>
+        <h2>Что я делаю:</h2>
+        <ul class="about-activity-cards" role="list">
+          <li><span class="about-activity-icon about-icon-flow" aria-hidden="true"></span><span>проектирую пользовательские пути и интерфейсы для продуктов с большим объемом данных и множеством ролей доступа;</span></li>
+          <li><span class="about-activity-icon about-icon-check" aria-hidden="true"></span><span>работаю с регуляторными и compliance-потоками: открытие счетов, верификация, платежи, отчетность;</span></li>
+          <li><span class="about-activity-icon about-icon-ai" aria-hidden="true"></span><span>использую ИИ-инструменты на всех этапах — от генерации идей и проверки гипотез до создания прототипов и работы с дизайн-системой, включая методологию sdd и openspec;</span></li>
+          <li><span class="about-activity-icon about-icon-editor" aria-hidden="true"></span><span>работаю в VS Code с ИИ-ассистентами: навигация по репозиториям, взаимодействие с кодовой базой и подготовка макетов к разработке в одной среде с инженерами.</span></li>
+        </ul>
+        <!-- <p>Для меня дизайн в финтехе — это прежде всего доверие. Я делаю так, чтобы даже сложная финансовая операция выглядела предсказуемой и безопасной, а пользователь не терялся в интерфейсе.</p> -->
+        <p>Готова к сложным продуктовым задачам и работе в команде с разработчиками, продуктовыми менеджерами и аналитиками</p>
+        <section class="about-more-work" aria-labelledby="about-more-work-heading">
+          <h2 id="about-more-work-heading">Ещё работы:</h2>
+          <div class="about-work-links">
+            <a href="https://www.behance.net/deniottoy" target="_blank" rel="noopener noreferrer">
+              <img src="projects/about-me/behance-qr.png" alt="QR-код профиля Behance" width="148" height="148">
+            </a>
+            <div class="about-work-link-list">
+              <a href="https://www.behance.net/deniottoy" target="_blank" rel="noopener noreferrer">Behance</a>
+              <a href="https://www.figma.com/design/0cIYbBvJ0O5K6ACkulQKsc/Portfolio?node-id=0-1" target="_blank" rel="noopener noreferrer">Figma</a>
+            </div>
+          </div>
+        </section>
+        <section class="about-contacts" aria-labelledby="about-contacts-heading">
+          <h2 id="about-contacts-heading">Контакты</h2>
+          <dl class="about-contact-list">
+            <dt>Телефон</dt><dd><a href="tel:+79013481457">+7 901 348-14-57</a></dd>
+            <dt>Telegram</dt><dd><a href="https://t.me/deniottoy" target="_blank" rel="noopener noreferrer">@deniottoy</a></dd>
+            <dt>Email</dt><dd><a href="mailto:deni-ottoy@yandex.ru">deni-ottoy@yandex.ru</a></dd>
+          </dl>
+        </section>
+      </article>
+      <article class="about-content" id="about-experience" role="tabpanel" aria-labelledby="about-experience-tab" tabindex="0" hidden>
+        <ol class="about-timeline" role="list">
+          <li>
+            <p class="about-timeline-period">Сентябрь 2020 — декабрь 2026</p>
+            <h3><a href="https://neoflex.ru/" target="_blank" rel="noopener noreferrer">Neoflex</a></h3>
+            <p>IT-консалтинг</p>
+            <p>UX/UI-дизайнер</p>
+            <p>Курирование и оптимизация процессов проектирования интерфейсов.</p>
+            <ul class="about-timeline-duties">
+              <li>Разработка пользовательских интерфейсов высоконагруженных систем, сервисов, порталов и мобильных приложений для разных платформ.</li>
+              <li>Общение с бизнес-заказчиками и разработчиками по согласованию требований и дизайна.</li>
+              <li>Сбор и систематизация требований к дизайну и юзабилити интерфейсов.</li>
+              <li>Создание дизайн-архитектуры проекта.</li>
+              <li>Составление майндмэпов и пользовательских сценариев.</li>
+              <li>Исследование пользовательского опыта: юзабилити-тестирование, A/B-тестирование, дневниковые и коридорные исследования.</li>
+              <li>Осуществление авторского надзора.</li>
+              <li>Развитие и поддержка дизайн-системы и UI-китов.</li>
+              <li>Внутреннее обучение.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="about-timeline-period">Декабрь 2023 — октябрь 2026</p>
+            <h3><a href="https://www.moex.com/" target="_blank" rel="noopener noreferrer">Московская биржа</a></h3>
+            <p>Биржевой холдинг, организатор торгов</p>
+            <p>UX/UI-дизайнер</p>
+            <ul class="about-timeline-duties">
+              <li>Проектирование клиентских сценариев при автоматизации процессов работы участников торгов и эмитентов с сервисами и услугами.</li>
+              <li>Проектирование сложных сценариев.</li>
+              <li>Изучение бизнес-требований и выполнение задач после проработки с аналитиком.</li>
+              <li>Общение с заказчиками и сотрудниками интеграционных систем.</li>
+              <li>Карточное проектирование (начальный сценарий без использования компонентов).</li>
+              <li>Улучшение функциональности при работе с продуктами.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="about-timeline-period">Апрель 2016 — сентябрь 2020</p>
+            <h3>ООО «Банкон»</h3>
+            <p>Электронно-финансовая платформа</p>
+            <p>Дизайнер</p>
+            <ul class="about-timeline-duties">
+              <li>Разработка и дизайн системы: прототипы, макеты, компоненты, иконки (векторные и шрифтовые).</li>
+              <li>Проектирование и прототипирование функциональности.</li>
+              <li>Работа с разработчиками.</li>
+              <li>Создание дизайн-систем, гайдлайнов и UI-китов.</li>
+              <li>Создание презентаций.</li>
+              <li>Дизайн адаптивной версии сайта.</li>
+              <li>Прототипирование мобильной версии платформы (на основе кабинета клиента).</li>
+              <li>Проектирование интерфейсов внутренней системы платформы.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="about-timeline-period">Май 2012 — февраль 2016</p>
+            <h3>ОАО «ЛАБОРАТОРИЯ БЕЛИКОВЫХ»</h3>
+            <p>Веб-дизайнер, дизайнер</p>
+            <ul class="about-timeline-duties">
+              <li>Разработка статичных и интерактивных прототипов сайта.</li>
+              <li>Создание дизайн-макетов веб-страниц и отдельных элементов сайта.</li>
+              <li>Адаптивная вёрстка страниц сайта.</li>
+              <li>Создание презентаций на основе инфографики.</li>
+              <li>Разработка прототипов и дизайна мобильного приложения (с учётом гайдлайнов iOS и Android).</li>
+              <li>Обработка скринкастов и видеоматериалов.</li>
+              <li>Разработка и дизайн логотипов для трёх подпроектов компании.</li>
+              <li>Разработка визиток и фирменной продукции.</li>
+              <li>Совместная работа с разработчиками.</li>
+              <li>Разработка адаптивных лендингов в Axure.</li>
+              <li>Дизайн лендингов для проекта.</li>
+            </ul>
+          </li>
+          <li>
+            <p class="about-timeline-period">Май 2005 — ноябрь 2012</p>
+            <h3>СМИ ООО «Мануфактура»</h3>
+            <p>Дизайнер-вёрстальщик</p>
+            <p>Дизайн и вёрстка периодических изданий, визиток, буклетов и книг. Разработка рекламных модулей, газетных полос и сайтов.</p>
+          </li>
+          <li>
+            <p class="about-timeline-period">Май 2005 — ноябрь 2011</p>
+            <h3>МУП «Редакция газеты „Ухта“»</h3>
+            <p>Дизайнер-вёрстальщик</p>
+            <p>Дизайн газет и подготовка к печати, дизайн и вёрстка рекламных модулей, разработка тематических страниц.</p>
+          </li>
+          <li>
+            <p class="about-timeline-period">Март 2000 — май 2005</p>
+            <h3>Ухтинский государственный технический университет</h3>
+            <p>Дизайнер</p>
+            <p>Дизайн открыток, методических изданий, книг, визиток и другой полиграфической продукции.</p>
+          </li>
+        </ol>
+      </article>
+    </div>
+    <aside class="about-tools" aria-label="Инструменты" tabindex="0">
+      <div class="about-tools-track">
+        <ul class="about-tool-logos" role="list">
+          <li class="about-tool-figma"><img src="logos-mark/Figma.svg" alt="Figma" width="40" height="40"></li>
+          <li><img src="logos-mark/Pixso.svg" alt="Pixso" width="40" height="40"></li>
+          <li><img src="logos-mark/ChatGPT.svg" alt="ChatGPT" width="40" height="40"></li>
+          <li><img src="logos-mark/Claude.svg" alt="Claude" width="40" height="40"></li>
+          <li><img src="logos-mark/Codex.svg" alt="Codex" width="40" height="40"></li>
+          <li><img src="logos-mark/Gemini.svg" alt="Gemini" width="40" height="40"></li>
+          <li><img src="logos-mark/Grok.svg" alt="Grok" width="40" height="40"></li>
+          <li><img src="logos-mark/Kimi.svg" alt="Kimi" width="40" height="40"></li>
+          <li><img src="logos-mark/DeepSeek.svg" alt="DeepSeek" width="40" height="40"></li>
+          <li><img src="logos-mark/Perplexity.svg" alt="Perplexity" width="40" height="40"></li>
+          <li><img src="logos-mark/Cursor.svg" alt="Cursor" width="40" height="40"></li>
+          <li><img src="logos-mark/VS-code.svg" alt="VS Code" width="40" height="40"></li>
+          <li><img src="logos-mark/Antigravity.svg" alt="Antigravity" width="40" height="40"></li>
+          <li><img src="logos-mark/Hermes-mark.svg" alt="Hermes" width="40" height="40"></li>
+        </ul>
+      </div>
+    </aside>
+  </section>
+</main>
+<main class="layout" id="project" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">01</div>
+<div class="panel"><div class="title"><h1>PROFESSIONAL SERVICE AUTOMATION</h1></div><div class="details">
+      <div class="project-copy">
+        <p>ПО для юристов, аудиторов и ИТ-консультантов.</p>
+        <h2>Цели и задачи</h2>
+        <ol>
+          <li>Клиентские проекты, ресурсы, оплачиваемая загрузка персонала.</li>
+          <li>Метрики количественной и качественной оценки процессов.</li>
+          <li>Документы, учёт времени, счета и отчёты.</li>
+          <li>Интеграция отраслевых метрик для оценки и улучшения операций.</li>
+        </ol>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#about-me" aria-label="Обо мне"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-02" aria-label="Проект 02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media psa-media" id="media" aria-label="Материалы проекта">
+  <iframe class="case-frame psa-frame" src="projects/psa/psa.html" title="Professional Service Automation" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-02" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">02</div>
+<div class="panel"><div class="title"><h1>LOTTERY CALCULATION</h1></div><div class="details">
+      <div class="project-copy">
+        <p>Внутреннее обучение.</p>
+        <h2>Цели и задачи</h2>
+        <ol>
+          <li>Связка Python и Figma Make в интерактивном прототипе.</li>
+          <li>Базовый симулятор лотереи на Python.</li>
+          <li>Улучшение дизайна, интерактивности и UX в Figma Make.</li>
+          <li>Автоматизация доработки ИИ-ассистентом.</li>
+        </ol>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project" aria-label="Проект 01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-03" aria-label="Проект 03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media lottery-media" aria-label="Материалы проекта">
+  <iframe class="case-frame" src="projects/lottery-calc/lottery.html" title="Lottery Simulator" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-03" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">03</div>
+<div class="panel"><div class="title"><h1>ЦИФРОВАЯ ПЛАТФОРМА MOEX</h1></div><div class="details">
+      <div class="project-copy">
+        <p>Единая экосистема для трейдеров и бизнеса.</p>
+        <h2>Цели и задачи сценария</h2>
+        <ol>
+          <li>Единый вход по ролям.</li>
+          <li>Первичный выпуск СКПЭП.</li>
+          <li>Новый/действующий клиент, руководитель/сотрудник.</li>
+          <li>Подписание документов УКЭП, проверка полномочий.</li>
+          <li>Статусная модель, проверка интеграций, понятный интерфейс.</li>
+        </ol>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-02" aria-label="Проект 02"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Начните кликать<small>чтобы посмотреть решение</small></div><a class="page-arrow" href="#project-04" aria-label="Проект 04"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media moex-media" aria-label="Материалы проекта">
+  <iframe class="case-frame" src="projects/moex.html" title="Цифровая платформа Московской биржи" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-04" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">04</div>
+<div class="panel"><div class="title"><h1>INGRAD</h1></div><div class="details">
+      <div class="project-copy">
+        <p>Пресейл. Приложение жителя ЖК для оплаты счетов и покупки машиномест, кладовых и жилья.</p>
+        <h2>Цели и задачи</h2>
+        <ol>
+          <li>Оплата счетов картой или автоплатежом.</li>
+          <li>Вызов мастера/диспетчера в удобное время, статус заявки.</li>
+          <li>Заказ гостевого машиноместа.</li>
+          <li>Просмотр территории с настраиваемой видеокамеры.</li>
+        </ol>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-03" aria-label="Проект 03"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-05" aria-label="Проект 05"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media ingrad-media" aria-label="Материалы проекта">
+  <iframe class="case-frame" src="projects/ingrad.html" title="Ingrad" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-05" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">05</div>
+<div class="panel"><div class="title"><h1>ЦИПР</h1></div><div class="details">
+      <div class="project-copy">
+        <p>Кросс-платформенное мобильное приложение ЦИПР.</p>
+        <h2>Цели и задачи</h2>
+        <p>Создать устойчивое приложение как один из главных каналов взаимодействия с участниками конференции.</p>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-04" aria-label="Проект 04"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Начните кликать<small>чтобы посмотреть работу приложения</small></div><a class="page-arrow" href="#project-06" aria-label="Проект 06"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media cipr-media" aria-label="Материалы проекта">
+  <iframe class="case-frame" name="cipr-portfolio" src="projects/cipr-app/cipr.html" title="ЦИПР — приложение участника" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-06" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">06</div>
+<div class="panel"><div class="title"><h1>NEO DESIGN SYSTEM</h1></div><div class="details">
+      <div class="project-copy">
+        <p>Платформа дизайн-системы на основе Storybook.</p>
+        <h2>Цели и задачи</h2>
+        <ol>
+          <li>Дизайн-библиотека для проектной работы дизайнеров и разработчиков.</li>
+          <li>Загрузка UI и экспорт файлов на доступных языках программирования.</li>
+          <li>Проектирование и разработка дизайна.</li>
+        </ol>
+      </div>
+<!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-05" aria-label="Проект 05"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-07" aria-label="Проект 07"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media case-media neo-media" aria-label="Материалы проекта">
+  <iframe class="case-frame" src="projects/neo-design-system/neo-design-system.html" title="NEO Design System" loading="lazy"></iframe>
+</section>
+</main>
+<main class="layout" id="project-07" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">07</div>
+<div class="panel"><div class="title"><h1>Название<br>проекта</h1></div><div class="details"><!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-06" aria-label="Проект 06"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-08" aria-label="Проект 08"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media" aria-label="Материалы проекта"><div class="media-block">Медиа проекта 01</div><div class="media-block">Медиа проекта 02</div><div class="media-block">Медиа проекта 03</div></section>
+</main>
+<main class="layout" id="project-08" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">08</div>
+<div class="panel"><div class="title"><h1>Название<br>проекта</h1></div><div class="details"><!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-07" aria-label="Проект 07"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#project-09" aria-label="Проект 09"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media" aria-label="Материалы проекта"><div class="media-block">Медиа проекта 01</div><div class="media-block">Медиа проекта 02</div><div class="media-block">Медиа проекта 03</div></section>
+</main>
+<main class="layout" id="project-09" data-project hidden>
+<section class="project" aria-label="Информация о проекте">
+<div class="project-code" aria-hidden="true">09</div>
+<div class="panel"><div class="title"><h1>Название<br>проекта</h1></div><div class="details"><!-- <div class="placeholder-link"><span>Ссылка на проект</span><span aria-hidden="true">→</span></div> --><div class="bottom-nav"><a class="page-arrow" href="#project-08" aria-label="Проект 08"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></a><div class="explore">Листайте вниз<small>чтобы посмотреть проект</small></div><a class="page-arrow" href="#projects" aria-label="Все проекты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a></div></div></div>
+</section>
+<section class="media" aria-label="Материалы проекта"><div class="media-block">Медиа проекта 01</div><div class="media-block">Медиа проекта 02</div><div class="media-block">Медиа проекта 03</div></section>
+</main>
+<main class="projects-grid" id="projects" aria-label="Проекты">
+  <a class="project-tile cover-tile psa-tile" href="#project" aria-label="Открыть проект 01 — Professional Service Automation" aria-describedby="psa-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>01</span></span>
+      <span class="cover-tile-caption" lang="en">PROFESSIONAL SERVICE AUTOMATION</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title" lang="en">PROFESSIONAL SERVICE AUTOMATION</span>
+        <span class="cover-tile-description" id="psa-tile-description">ПО для управлять проектами и ресурсами для клиентских проектов, а также контроля загрузки оплачиваемого персонала</span>
+      </span>
+    </span>
+  </a>
+  <a class="project-tile cover-tile lottery-tile" href="#project-02" aria-label="Открыть проект 02 — Lottery Calculator" aria-describedby="lottery-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>02</span></span>
+      <span class="cover-tile-caption" lang="en">LOTTERY CALCULATOR</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title" lang="en">LOTTERY CALCULATOR</span>
+        <span class="cover-tile-description" id="lottery-tile-description" lang="en">What if probably felt physical?</span>
+      </span>
+    </span>
+  </a>
+  <a class="project-tile cover-tile moex-tile" href="#project-03" aria-label="Открыть проект 03 — Цифровая платформа MOEX" aria-describedby="moex-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>03</span></span>
+      <span class="cover-tile-caption">ЦИФРОВАЯ ПЛАТФОРМА</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title">ЦИФРОВАЯ ПЛАТФОРМА MOEX</span>
+        <span class="cover-tile-description" id="moex-tile-description">Система эелектронного документооборота для участников торгов и эмитентов</span>
+      </span>
+    </span>
+  </a>
+  <a class="project-tile cover-tile ingrad-tile" href="#project-04" aria-label="Открыть проект 04 — INGRAD" aria-describedby="ingrad-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>04</span></span>
+      <span class="cover-tile-caption" lang="en">INGRAD</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title" lang="en">INGRAD</span>
+        <span class="cover-tile-description" id="ingrad-tile-description">Мобильное приложение для жителей Жилого комплекса с услугами упралвющей компании</span>
+      </span>
+    </span>
+  </a>
+  <a class="project-tile cover-tile cipr-tile" href="#project-05" aria-label="Открыть проект 05 — Цифровая индустрия промышленной России" aria-describedby="cipr-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>05</span></span>
+      <span class="cover-tile-caption">ЦИФРОВАЯ ИНДУСТРИЯ ПРОМЫШЛЕННОЙ РОССИИ</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title">ЦИПР</span>
+        <span class="cover-tile-description" id="cipr-tile-description">Мобильное приложение участника конференции ЦИПР</span>
+      </span>
+    </span>
+  </a>
+  <a class="project-tile cover-tile neo-tile" href="#project-06" aria-label="Открыть проект 06 — NEO Design System" aria-describedby="neo-tile-description">
+    <span class="cover-tile-cover" aria-hidden="true">
+      <span class="cover-tile-number"><span>06</span></span>
+      <span class="cover-tile-caption" lang="en">NEO DESIGN SYSTEM</span>
+    </span>
+    <span class="cover-tile-pieces" aria-hidden="true"></span>
+    <span class="cover-tile-copy">
+      <span class="cover-tile-text">
+        <span class="cover-tile-title" lang="en">NEO DESIGN SYSTEM</span>
+        <span class="cover-tile-description" id="neo-tile-description">Дизайн-система на токенах с библиотекой компонентов для дизайнеров и разработчиков</span>
+      </span>
+    </span>
+  </a>
+  <!--
+  <a class="project-tile" href="#project-07" aria-label="Открыть проект 07">07</a>
+  <a class="project-tile" href="#project-08" aria-label="Открыть проект 08">08</a>
+  <a class="project-tile" href="#project-09" aria-label="Открыть проект 09">09</a>
+  -->
+</main>
+<footer class="footer">
+  <span class="footer-copyright">© Тюляндина Наталья, 2026</span>
+  <span class="footer-role">UX/UI дизайнер со знанием AI</span>
+</footer>
+</div>
+<script>
+const siteCursor = document.querySelector('.site-cursor');
+const hideSiteCursor = () => document.body.classList.remove('site-cursor-active');
+
+document.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || event.target.closest('iframe')) {
+    hideSiteCursor();
+    return;
+  }
+  siteCursor.style.transform = `translate(${event.clientX - 8}px, ${event.clientY - 8}px)`;
+  siteCursor.classList.toggle('is-on-light',
+    Boolean(event.target.closest('#project-03 .page-arrow, #project-04 .page-arrow, #project-05 .page-arrow, #project-06 .page-arrow')) ||
+    (Boolean(event.target.closest('.header, .panel, .project-tile:not(.cover-tile)')) &&
+      !event.target.closest('.page-arrow, #project-02 .panel, #project-04 .panel, #project-06 .panel')));
+  document.body.classList.add('site-cursor-active');
+}, { passive: true });
+
+document.documentElement.addEventListener('pointerleave', hideSiteCursor);
+for (const caseFrame of document.querySelectorAll('.case-frame')) {
+  caseFrame.addEventListener('pointerenter', hideSiteCursor);
+}
+const moexMedia = document.querySelector('.moex-media');
+const moexFrame = moexMedia.querySelector('.case-frame');
+const moexViewport = new ResizeObserver(([entry]) => {
+  const { width, height } = entry.contentRect;
+  if (!width || !height) return;
+  const scale = Math.min(1, width / 1024);
+  moexFrame.style.width = `${width / scale}px`;
+  moexFrame.style.height = `${height / scale}px`;
+  moexFrame.style.transform = `scale(${scale})`;
+});
+moexViewport.observe(moexMedia);
+window.addEventListener('blur', hideSiteCursor);
+
+const ciprFrame = document.querySelector('#project-05 .case-frame');
+const ciprOrigin = location.protocol === 'file:' ? 'null' : location.origin;
+const ciprTargetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+const hexColor = /^#[0-9a-f]{6}$/i;
+
+function connectCipr() {
+  ciprFrame.contentWindow.postMessage({
+    type: 'cipr-portfolio-connect',
+    stageHeight: initialContentHeight
+  }, ciprTargetOrigin);
+}
+
+window.addEventListener('message', event => {
+  if (event.source !== ciprFrame.contentWindow || event.origin !== ciprOrigin) return;
+  if (event.data?.type === 'cipr-portfolio-ready') {
+    connectCipr();
+    return;
+  }
+  if (event.data?.type !== 'cipr-portfolio-palette') return;
+
+  const { accent, accentInk, stage } = event.data;
+  if (![accent, accentInk, stage].every(color => hexColor.test(color))) return;
+  const palette = document.documentElement.style;
+  palette.setProperty('--cipr-accent', accent);
+  palette.setProperty('--cipr-accent-ink', accentInk);
+  palette.setProperty('--cipr-light-stage', stage);
+});
+ciprFrame.addEventListener('load', connectCipr);
+
+const desktopGrid = document.querySelector('.desktop-grid');
+const squareSize = 32;
+const cellPitch = squareSize + 1;
+
+function fillDesktopGrid() {
+  const columns = Math.ceil(desktopGrid.clientWidth / cellPitch);
+  const rows = Math.ceil(desktopGrid.clientHeight / cellPitch);
+  desktopGrid.style.gridTemplateColumns = `repeat(${columns}, 32px)`;
+  desktopGrid.replaceChildren(
+    ...Array.from({ length: columns * rows }, () => document.createElement('span'))
+  );
+}
+
+fillDesktopGrid();
+window.addEventListener('resize', fillDesktopGrid);
+
+const coverTiles = [...document.querySelectorAll('.cover-tile')];
+const coverHover = matchMedia('(hover: hover)');
+const coverReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function coverShouldReveal(tile) {
+  return tile.matches(':focus-visible') || (coverHover.matches && tile.matches(':hover'));
+}
+
+function playCover(tile, reveal, synchronize = false) {
+  const active = tile.classList.contains('is-cover-revealed');
+  if ((!active && !reveal) || coverReducedMotion.matches) {
+    tile.classList.toggle('is-cover-revealed', reveal);
+    return;
+  }
+
+  if (reveal) tile.classList.add('is-cover-revealed');
+  const animations = tile.getAnimations({ subtree: true });
+  const copy = animations.find(animation => animation.animationName === 'cover-copy-in');
+  if (!copy) return;
+
+  const direction = reveal ? 1 : -1;
+  if (active && !synchronize && copy.playbackRate === direction) return;
+  const duration = copy.effect.getComputedTiming().endTime;
+  const elapsed = Math.min(duration, Math.max(0, copy.currentTime ?? 0));
+  if (!reveal && elapsed === 0) {
+    tile.classList.remove('is-cover-revealed');
+    return;
+  }
+
+  for (const animation of animations) {
+    if (animation.animationName === 'cover-piece-in') {
+      const timing = animation.effect.getTiming();
+      // Hold settled squares until the reverse wave reaches them.
+      animation.effect.updateTiming({ endDelay: duration - timing.delay - timing.duration });
+    } else if (animation !== copy) continue;
+
+    animation.playbackRate = direction;
+    animation.currentTime = elapsed;
+    if (!reveal || elapsed < duration) animation.play();
+  }
+  if (!reveal) copy.finished.then(() => {
+    if (copy.playbackRate === -1) tile.classList.remove('is-cover-revealed');
+  }, () => {});
+}
+
+const coverPieceObserver = new ResizeObserver(entries => {
+  for (const { target, contentRect: { width, height } } of entries) {
+    if (!width || !height) continue;
+    const columns = Math.ceil(width / squareSize);
+    const rows = Math.ceil(height / squareSize);
+    const count = columns * rows;
+    if (columns === Number(target.style.getPropertyValue('--columns')) &&
+        count === target.childElementCount) continue;
+    target.style.setProperty('--columns', columns);
+    const pieces = Array.from({ length: count }, (_, index) => {
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      const diagonal = (column + row) / Math.max(1, columns + rows - 2);
+      const offset = (column * 3 + row * 5) % 4;
+      const piece = document.createElement('span');
+      piece.style.setProperty('--piece-delay', `${Math.round(diagonal * 315 + offset * 15)}ms`);
+      return piece;
+    });
+    target.replaceChildren(...pieces);
+    const tile = target.closest('.cover-tile');
+    if (tile.classList.contains('is-cover-revealed')) {
+      playCover(tile, coverShouldReveal(tile), true);
+    }
+  }
+});
+for (const tile of coverTiles) {
+  const pieces = tile.querySelector('.cover-tile-pieces');
+  pieces.style.setProperty('--square-size', `${squareSize}px`);
+  coverPieceObserver.observe(pieces);
+  tile.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch' && coverHover.matches) playCover(tile, true);
+  });
+  tile.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') playCover(tile, tile.matches(':focus-visible'));
+  });
+  tile.addEventListener('focus', () => playCover(tile, coverShouldReveal(tile)));
+  tile.addEventListener('blur', () => playCover(tile, coverHover.matches && tile.matches(':hover')));
+}
+for (const media of [coverHover, coverReducedMotion]) {
+  media.addEventListener('change', () => {
+    for (const tile of coverTiles) playCover(tile, coverShouldReveal(tile), true);
+  });
+}
+
+const frame = document.querySelector('.frame');
+const projectPages = [...document.querySelectorAll('[data-project]')];
+const projectGrid = document.querySelector('#projects');
+const aboutPage = document.querySelector('#about-me');
+const aboutTitle = aboutPage.querySelector('.title');
+const aboutAvatar = aboutPage.querySelector('.about-avatar');
+const aboutCopy = aboutPage.querySelector('.project-copy');
+const aboutMedia = aboutPage.querySelector('.about-media');
+const aboutMain = aboutMedia.querySelector('.about-main');
+const aboutProfile = aboutMain.querySelector('#about-profile');
+const aboutTabs = [...aboutPage.querySelectorAll('.about-view-tabs [role="tab"]')];
+const aboutTools = aboutPage.querySelector('.about-tools');
+const aboutToolsTrack = aboutTools.querySelector('.about-tools-track');
+const aboutToolLogos = aboutToolsTrack.querySelector('.about-tool-logos');
+const aboutIcons = [...aboutPage.querySelectorAll('.about-activity-icon')];
+const aboutHover = matchMedia('(hover: hover) and (pointer: fine)');
+const root = document.documentElement;
+const frameStyle = getComputedStyle(frame);
+const initialContentHeight = frame.clientHeight
+  - parseFloat(frameStyle.paddingTop) - parseFloat(frameStyle.paddingBottom)
+  - frame.querySelector('.header').offsetHeight - parseFloat(frameStyle.getPropertyValue('--gap'));
+root.style.setProperty('--cipr-stage-height', `${initialContentHeight}px`);
+let activeTransition = null;
+let revealFrame;
+let toolsAnimationFrame = 0;
+let toolsPosition = 0;
+let toolsScrollProperty = 'scrollTop';
+let toolsLastScrollPosition = 0;
+let toolsLastTime = 0;
+let toolsPauseUntil = 0;
+let toolsLoopLength = 0;
+
+for (let index = 0; index < 3; index++) {
+  const copy = aboutToolLogos.cloneNode(true);
+  copy.classList.add('about-tool-logos-copy');
+  copy.setAttribute('aria-hidden', 'true');
+  aboutToolsTrack.append(copy);
+}
+
+function syncAboutToolsViewport() {
+  if (aboutPage.hidden) return;
+  const trackStyle = getComputedStyle(aboutToolsTrack);
+  const horizontal = trackStyle.flexDirection === 'row';
+  const nextScrollProperty = horizontal ? 'scrollLeft' : 'scrollTop';
+  const previousPhase = toolsLoopLength ? toolsPosition % toolsLoopLength : 0;
+  const mediaStyle = getComputedStyle(aboutMedia);
+  const availableHeight = aboutPage.clientHeight - parseFloat(mediaStyle.paddingTop) - parseFloat(mediaStyle.paddingBottom);
+  const listHeight = aboutToolLogos.offsetHeight;
+  aboutTools.style.height = horizontal ? '40px' : `${Math.max(40, Math.min(availableHeight, listHeight))}px`;
+  toolsLoopLength = horizontal
+    ? aboutToolLogos.offsetWidth + parseFloat(trackStyle.columnGap)
+    : listHeight + parseFloat(trackStyle.rowGap);
+
+  if (nextScrollProperty !== toolsScrollProperty) {
+    toolsScrollProperty = nextScrollProperty;
+    aboutToolsTrack.style.removeProperty('transform');
+    aboutTools.scrollTop = 0;
+    aboutTools.scrollLeft = 0;
+    toolsPosition = toolsAnimationFrame ? toolsLoopLength + previousPhase % toolsLoopLength : 0;
+    aboutTools[toolsScrollProperty] = Math.floor(toolsPosition);
+    toolsLastScrollPosition = aboutTools[toolsScrollProperty];
+    toolsLastTime = 0;
+  }
+}
+const aboutToolsObserver = new ResizeObserver(syncAboutToolsViewport);
+aboutToolsObserver.observe(aboutPage);
+
+function stopAboutToolsMarquee() {
+  cancelAnimationFrame(toolsAnimationFrame);
+  toolsAnimationFrame = 0;
+  aboutToolsTrack.style.removeProperty('transform');
+}
+
+function animateAboutTools(now) {
+  if (aboutPage.hidden || activeTransition || coverReducedMotion.matches) {
+    stopAboutToolsMarquee();
+    return;
+  }
+  const elapsed = toolsLastTime ? Math.min(now - toolsLastTime, 50) : 0;
+  toolsLastTime = now;
+  const scrollPosition = aboutTools[toolsScrollProperty];
+  if (Math.abs(scrollPosition - toolsLastScrollPosition) > 1) toolsPauseUntil = now + 1200;
+
+  const paused = now < toolsPauseUntil || aboutTools.matches(':focus-within') ||
+    (aboutHover.matches && aboutTools.matches(':hover'));
+  if (paused) {
+    toolsPosition = scrollPosition;
+    aboutToolsTrack.style.removeProperty('transform');
+  } else {
+    // Keep the visible sequence in the middle copy for a seamless loop.
+    toolsPosition = toolsLoopLength + toolsPosition % toolsLoopLength + elapsed * .018;
+    aboutTools[toolsScrollProperty] = Math.floor(toolsPosition);
+    const axis = toolsScrollProperty === 'scrollLeft' ? 'X' : 'Y';
+    aboutToolsTrack.style.transform = `translate${axis}(${aboutTools[toolsScrollProperty] - toolsPosition}px)`;
+  }
+  toolsLastScrollPosition = aboutTools[toolsScrollProperty];
+  toolsAnimationFrame = requestAnimationFrame(animateAboutTools);
+}
+
+function startAboutToolsMarquee() {
+  if (toolsAnimationFrame || aboutPage.hidden || activeTransition || coverReducedMotion.matches) return;
+  syncAboutToolsViewport();
+  if (!toolsLoopLength) return;
+  toolsPosition = toolsLoopLength + aboutTools[toolsScrollProperty] % toolsLoopLength;
+  aboutTools[toolsScrollProperty] = toolsPosition;
+  toolsLastScrollPosition = aboutTools[toolsScrollProperty];
+  toolsLastTime = 0;
+  toolsAnimationFrame = requestAnimationFrame(animateAboutTools);
+}
+
+for (const eventName of ['wheel', 'pointerdown', 'keydown']) {
+  aboutTools.addEventListener(eventName, () => { toolsPauseUntil = performance.now() + 1200; }, { passive: true });
+}
+
+function syncAboutTagGap() {
+  if (aboutPage.hidden) return;
+  const copy = aboutCopy.getBoundingClientRect();
+  const avatar = aboutAvatar.getBoundingClientRect();
+  const gap = copy.left >= avatar.right ? copy.left - avatar.right : copy.top - avatar.bottom;
+  aboutPage.style.setProperty('--about-avatar-gap', `${gap}px`);
+}
+const aboutTitleObserver = new ResizeObserver(syncAboutTagGap);
+aboutTitleObserver.observe(aboutTitle);
+aboutTitleObserver.observe(aboutPage.querySelector('.panel'));
+
+function clearAboutIcon(icon) {
+  icon.classList.remove('is-icon-animating');
+  icon.style.removeProperty('--icon-delay');
+}
+
+function playAboutIcon(icon, delay = 0) {
+  if (aboutPage.hidden || activeTransition || coverReducedMotion.matches ||
+      icon.classList.contains('is-icon-animating')) return;
+  icon.style.setProperty('--icon-delay', `${delay}ms`);
+  icon.classList.add('is-icon-animating');
+}
+
+const aboutIconObserver = new IntersectionObserver(entries => {
+  let delay = 0;
+  for (const entry of entries) {
+    if (entry.intersectionRatio < 0.6) continue;
+    aboutIconObserver.unobserve(entry.target);
+    playAboutIcon(entry.target, delay);
+    delay += 100;
+  }
+}, { threshold: 0.6 });
+
+function playAboutIntro() {
+  if (aboutPage.hidden || activeTransition || coverReducedMotion.matches) return;
+  startAboutToolsMarquee();
+  if (!aboutProfile.hidden && !aboutMain.classList.contains('about-puzzle')) {
+    for (const icon of aboutIcons) aboutIconObserver.observe(icon);
+  }
+}
+
+for (const icon of aboutIcons) {
+  icon.addEventListener('animationend', () => clearAboutIcon(icon));
+  icon.closest('li').addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch' && aboutHover.matches) playAboutIcon(icon);
+  });
+}
+coverReducedMotion.addEventListener('change', () => {
+  aboutIconObserver.disconnect();
+  for (const icon of aboutIcons) clearAboutIcon(icon);
+  stopAboutToolsMarquee();
+  if (coverReducedMotion.matches) {
+    aboutTools.scrollTop = 0;
+    aboutTools.scrollLeft = 0;
+    if (aboutMain.classList.contains('about-puzzle')) clearReveal();
+  } else {
+    startAboutToolsMarquee();
+  }
+});
+
+function selectAboutTab(selected) {
+  if (activeTransition || selected.getAttribute('aria-selected') === 'true') return;
+  clearReveal();
+  aboutIconObserver.disconnect();
+  for (const icon of aboutIcons) clearAboutIcon(icon);
+
+  for (const tab of aboutTabs) {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  }
+  aboutMedia.scrollTop = 0;
+  if (coverReducedMotion.matches || aboutPage.hidden) return;
+
+  aboutMain.classList.add('about-puzzle');
+  revealPuzzle(aboutMain, aboutMain, () => {
+    clearReveal();
+    playAboutIntro();
+  }, true);
+}
+
+for (const tab of aboutTabs) {
+  tab.addEventListener('click', () => selectAboutTab(tab));
+  tab.addEventListener('keydown', event => {
+    if (activeTransition) return;
+    let next;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') next = aboutTabs.find(item => item !== tab);
+    else if (event.key === 'Home') next = aboutTabs[0];
+    else if (event.key === 'End') next = aboutTabs.at(-1);
+    if (!next) return;
+    event.preventDefault();
+    next.focus();
+    selectAboutTab(next);
+  });
+}
+
+function showPage() {
+  const active = projectPages.find(page => '#' + page.id === location.hash);
+  stopAboutToolsMarquee();
+  aboutIconObserver.disconnect();
+  for (const icon of aboutIcons) clearAboutIcon(icon);
+  for (const page of projectPages) page.hidden = page !== active;
+  projectGrid.hidden = Boolean(active);
+  if (active) {
+    for (const tile of coverTiles) tile.classList.remove('is-cover-revealed');
+    active.scrollTop = 0;
+    active.querySelector('.media').scrollTop = 0;
+  }
+  if (active === aboutPage) {
+    syncAboutTagGap();
+    syncAboutToolsViewport();
+    aboutTools.scrollTop = 0;
+    aboutTools.scrollLeft = 0;
+    toolsPauseUntil = 0;
+  }
+  if (active === aboutPage && !activeTransition) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', playAboutIntro, { once: true });
+    } else {
+      playAboutIntro();
+    }
+  }
+}
+
+showPage();
+if (!projectGrid.hidden) revealGrid();
+
+function revealGrid() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  projectGrid.classList.add('initial-puzzle');
+  revealPuzzle(projectGrid, projectGrid, clearReveal);
+}
+
+function clearReveal() {
+  cancelAnimationFrame(revealFrame);
+  projectGrid.classList.remove('initial-puzzle');
+  projectGrid.style.removeProperty('--puzzle-clip');
+  aboutMain.classList.remove('about-puzzle');
+  aboutMain.style.removeProperty('--puzzle-clip');
+  root.style.removeProperty('--puzzle-clip');
+}
+
+function finishTransition() {
+  activeTransition = null;
+  frame.classList.remove('project-transition');
+  clearReveal();
+}
+
+function cancelTransition() {
+  activeTransition?.skipTransition();
+  finishTransition();
+}
+
+function showHistoryPage() {
+  const target = projectPages.find(page => '#' + page.id === location.hash) || projectGrid;
+  if (!target.hidden && !activeTransition) return;
+  cancelTransition();
+  showPage();
+  if (target === projectGrid) revealGrid();
+}
+
+window.addEventListener('hashchange', showHistoryPage);
+window.addEventListener('popstate', showHistoryPage);
+window.addEventListener('resize', () => {
+  activeTransition?.skipTransition();
+  clearReveal();
+});
+
+function revealPuzzle(view = frame.querySelector('main:not([hidden])'), clipTarget = root, onComplete, fromLeft = false) {
+  const { width, height } = view.getBoundingClientRect();
+  if (!width || !height) {
+    onComplete?.();
+    return;
+  }
+  const tiles = [];
+  for (let y = 0; y < height; y += squareSize) {
+    for (let x = 0; x < width; x += squareSize) {
+      const right = Math.min(x + squareSize, width);
+      const bottom = Math.min(y + squareSize, height);
+      tiles.push({
+        order: 0.65 * (fromLeft ? x / width : 1 - x / width) + 0.35 * Math.random(),
+        path: `M${x} ${y}H${right}V${bottom}H${x}Z`
+      });
+    }
+  }
+  tiles.sort((a, b) => a.order - b.order);
+
+  const start = performance.now() + 140;
+  let shown = 0;
+  let path = '';
+  function reveal(now) {
+    const progress = Math.min(Math.max(0, now - start) / 1000, 1);
+    const targetCount = Math.floor(tiles.length * progress ** 1.8);
+    while (shown < targetCount) path += tiles[shown++].path;
+    if (path) clipTarget.style.setProperty('--puzzle-clip', `path("${path}")`);
+    if (progress < 1) revealFrame = requestAnimationFrame(reveal);
+    else onComplete?.();
+  }
+  revealFrame = requestAnimationFrame(reveal);
+}
+
+frame.addEventListener('click', event => {
+  const link = event.target.closest('.page-arrow, .project-tile[href], .nav a, .brand[href]');
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey) return;
+
+  const hash = link.hash;
+  if (link.matches('.brand')) {
+    if (activeTransition) cancelTransition();
+    selectAboutTab(aboutTabs[0]);
+    if (hash === location.hash) {
+      event.preventDefault();
+      playAboutIntro();
+      return;
+    }
+  }
+  if (activeTransition) {
+    event.preventDefault();
+    cancelTransition();
+    if (location.hash !== hash) {
+      history.pushState(null, '', hash);
+      showPage();
+      if (!projectGrid.hidden) revealGrid();
+    } else if (!aboutPage.hidden) {
+      playAboutIntro();
+    }
+    return;
+  }
+
+  if (hash === '#projects' && projectGrid.hidden) {
+    event.preventDefault();
+    clearReveal();
+    history.pushState(null, '', hash);
+    showPage();
+    revealGrid();
+    return;
+  }
+
+  if (hash === location.hash ||
+      (hash === '#projects' && !projectGrid.hidden) ||
+      !document.startViewTransition ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  event.preventDefault();
+  clearReveal();
+  frame.classList.add('project-transition');
+  const transition = document.startViewTransition(() => {
+    if (activeTransition !== transition) return;
+    history.pushState(null, '', hash);
+    showPage();
+  });
+  activeTransition = transition;
+  transition.ready.then(() => {
+    if (activeTransition === transition) revealPuzzle();
+  }, () => {});
+  const cleanup = () => {
+    if (activeTransition !== transition) return;
+    finishTransition();
+    if (!aboutPage.hidden) playAboutIntro();
+  };
+  transition.finished.then(cleanup, cleanup);
+});
+</script>
+</body></html>

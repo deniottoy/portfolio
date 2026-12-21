@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ЦИПР — Сайт в iOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="js/portfolio-embed.js"></script>
+  <script defer src="js/neural-background.js?v=2"></script>
+  <script defer src="js/neuron-cursor.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/portfolio-stage.css" />
+  <link rel="stylesheet" href="css/neuron-cursor.css" />
+  <link rel="stylesheet" href="../scrollbars.css" />
+  <style>
+    .ios-site {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      border: 0;
+      margin-bottom: 19px;
+    }
+
+    .ios-frame.site-landscape {
+      width: min(var(--frame-h), 100%, calc((100dvh - 32px) * 874 / 402));
+      height: auto;
+      max-width: none;
+      aspect-ratio: 874 / 402;
+      animation: site-landscape-turn 0.45s var(--spring-smooth);
+    }
+
+    .site-landscape > :is(.ios-status-bar, .home-indicator) {
+      display: none;
+    }
+
+    .site-landscape .ios-site {
+      margin-bottom: 0;
+    }
+
+    @keyframes site-landscape-turn {
+      from { transform: rotate(-90deg) scale(0.84); }
+      to { transform: rotate(0); }
+    }
+
+    @media (max-width: 440px) {
+      .ios-frame.site-landscape {
+        width: calc(100% - 16px);
+        border-radius: var(--radius-device);
+        border: 1.5px solid var(--border-strong);
+        box-shadow: 0 0 0 6px rgba(120, 120, 128, 0.12);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ios-frame.site-landscape { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="device-stage">
+    <main class="ios-frame" id="iosDeviceFrame" aria-label="ЦИПР iOS 27.0">
+
+      <!-- ==================== iOS 27.0 STATUS BAR & DYNAMIC ISLAND ==================== -->
+      <header class="ios-status-bar">
+        <span class="status-time" id="iosClock">09:41</span>
+        <div class="dynamic-island" aria-hidden="true">
+          <span class="island-camera"></span>
+        </div>
+        <div class="status-icons" aria-hidden="true">
+          <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="wifi-label">5G</span>
+          <span class="battery-27">94</span>
+        </div>
+      </header>
+
+      <iframe class="ios-site" title="Сайт ЦИПР" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot; data-theme=&quot;dark&quot; data-accent=&quot;lime&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+  &lt;title&gt;ЦИПР 2027 — Цифровая индустрия промышленной России&lt;/title&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;../site/css/site.css&quot; /&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;../scrollbars.css&quot; /&gt;
+  &lt;style&gt;
+    .stream-slot-item {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .stream-slot-time {
+      order: -1;
+      white-space: normal;
+    }
+.live-player-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: radial-gradient(circle at 30% 25%, #1d2028 0%, #09090b 75%);
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+  color: #F5F5F7;
+  transition: aspect-ratio 0.3s var(--spring-smooth);
+}
+
+.player-top-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.player-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.player-viewers-chip {
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 9.5px;
+  color: #D1D1D6;
+}
+
+.player-center-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+  text-align: center;
+}
+
+.audio-equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+}
+
+.eq-bar {
+  width: 4px;
+  background: var(--accent);
+  border-radius: 3px;
+  animation: eqPulse 0.9s infinite ease-in-out;
+}
+
+.eq-bar:nth-child(1) { height: 10px; animation-delay: 0.0s; }
+.eq-bar:nth-child(2) { height: 22px; animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { height: 16px; animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { height: 25px; animation-delay: 0.45s; }
+.eq-bar:nth-child(5) { height: 12px; animation-delay: 0.2s; }
+
+.live-player-stage.paused .eq-bar {
+  animation-play-state: paused;
+  height: 6px;
+  opacity: 0.4;
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.player-feed-caption {
+  font-size: 10px;
+  color: #A1A1AA;
+  letter-spacing: 0.04em;
+}
+
+.player-bottom-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.player-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.18s var(--spring-snappy), background-color 0.2s ease;
+}
+
+.player-icon-btn:active {
+  transform: scale(0.91);
+}
+
+.player-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.player-quality-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.quality-pill {
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #A1A1AA;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.quality-pill.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+
+#streamEmbedContainer:has(.live-player-stage) {
+  min-height: 0;
+  padding: 0;
+  border: none;
+}
+
+#streamEmbedContainer .live-player-stage {
+  min-height: 185px;
+  --spring-snappy: cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+
+#streamEmbedContainer .player-top-hud {
+  gap: 8px;
+}
+
+#streamEmbedContainer .player-live-badge {
+  white-space: nowrap;
+}
+
+#streamEmbedContainer .player-viewers-chip {
+  flex-shrink: 0;
+}
+
+#streamEmbedContainer .live-dot {
+  width: 6px;
+  height: 6px;
+}
+
+#streamEmbedContainer .player-actions {
+  display: flex;
+  gap: 6px;
+}
+
+#streamEmbedContainer button {
+  cursor: pointer;
+}
+
+#streamEmbedContainer button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.site-stream-expanded {
+  overflow: hidden;
+}
+
+.site-stream-expanded body &gt; * {
+  visibility: hidden;
+}
+
+.site-stream-expanded #streamEmbedContainer {
+  visibility: visible;
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  border-radius: 0;
+}
+
+.site-stream-expanded #streamEmbedContainer .live-player-stage {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+  padding: clamp(12px, 2.52vw, 22px) clamp(18px, 5.26vw, 46px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.site-stream-expanded .player-top-hud {
+  align-self: start;
+}
+
+.site-stream-expanded .player-bottom-controls {
+  align-self: end;
+}
+
+.fullscreen-live-title {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+@media (max-width: 440px) {
+  .site-stream-expanded .fullscreen-live-title {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #streamEmbedContainer .eq-bar { animation: none; }
+}
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ВЕРХНЯЯ ПЛАШКА РЕДАКТИРОВАНИЯ ПОРТАЛА --&gt;
+  
+<!-- &lt;div class=&quot;editor-top-bar&quot; id=&quot;editorAdminBar&quot; role=&quot;region&quot; aria-label=&quot;Панель редактирования&quot;&gt;
+    &lt;div class=&quot;container editor-bar-inner&quot;&gt;
+      &lt;div class=&quot;editor-bar-actions&quot;&gt;
+        &lt;span class=&quot;editor-bar-text&quot; data-i18n=&quot;editorBar.hint&quot;&gt;Для изменения содержания страницы нажмите на кнопку Редактировать&lt;/span&gt;
+        &lt;a href=&quot;../site/cms-login.html&quot; class=&quot;editor-bar-btn&quot; data-i18n=&quot;editorBar.editBtn&quot;&gt;Редактировать&lt;/a&gt;
+        &lt;button type=&quot;button&quot; class=&quot;editor-bar-close&quot; id=&quot;closeEditorBarBtn&quot; aria-label=&quot;Закрыть&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+            &lt;line x1=&quot;18&quot; y1=&quot;6&quot; x2=&quot;6&quot; y2=&quot;18&quot; /&gt;
+            &lt;line x1=&quot;6&quot; y1=&quot;6&quot; x2=&quot;18&quot; y2=&quot;18&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- STICKY LIQUID GLASS HEADER --&gt;
+  &lt;header class=&quot;site-header&quot;&gt;
+    &lt;div class=&quot;container header-inner&quot;&gt;
+      &lt;a href=&quot;#home&quot; class=&quot;brand-link&quot; data-nav=&quot;home&quot;&gt;
+        &lt;span class=&quot;cipr-mark&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#FFFFFF&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+            &lt;path d=&quot;M8 4H6a2 2 0 0 0-2 2v2&quot; /&gt;
+            &lt;path d=&quot;M16 4h2a2 2 0 0 1 2 2v2&quot; /&gt;
+            &lt;path d=&quot;M8 20H6a2 2 0 0 1-2-2v-2&quot; /&gt;
+            &lt;path d=&quot;M16 20h2a2 2 0 0 0 2-2v-2&quot; /&gt;
+            &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;2.8&quot; fill=&quot;var(--accent)&quot; stroke=&quot;none&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/span&gt;
+        &lt;span class=&quot;brand-text-wrap&quot;&gt;
+          &lt;strong class=&quot;brand-title&quot;&gt;ЦИПР&lt;/strong&gt;
+          &lt;small class=&quot;brand-sub&quot; id=&quot;brandSubText&quot;&gt;2027 • Нижний Новгород&lt;/small&gt;
+        &lt;/span&gt;
+      &lt;/a&gt;
+
+      &lt;nav class=&quot;main-nav desktop-only&quot; id=&quot;desktopMainNav&quot; aria-label=&quot;Основная навигация&quot;&gt;&lt;/nav&gt;
+
+      &lt;div class=&quot;header-controls&quot;&gt;
+        &lt;div class=&quot;lang-switcher&quot; id=&quot;langSwitcher&quot; role=&quot;group&quot; aria-label=&quot;Выбор языка&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;lang-btn active&quot; data-lang=&quot;ru&quot;&gt;RU&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;lang-btn&quot; data-lang=&quot;en&quot;&gt;EN&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;lang-btn&quot; data-lang=&quot;zh&quot;&gt;ZH&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;site-seg-control desktop-only&quot; id=&quot;siteThemeSwitch&quot; role=&quot;group&quot; aria-label=&quot;Выбор темы&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn active&quot; data-site-theme=&quot;dark&quot; data-i18n=&quot;theme.dark&quot;&gt;Темная&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn&quot; data-site-theme=&quot;light&quot; data-i18n=&quot;theme.light&quot;&gt;Светлая&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;site-seg-control desktop-only&quot; id=&quot;siteAccentSwitch&quot; role=&quot;group&quot; aria-label=&quot;Выбор цвета&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn active&quot; data-site-accent=&quot;lime&quot;&gt;&lt;span class=&quot;seg-dot lime&quot;&gt;&lt;/span&gt;&lt;span data-i18n=&quot;accent.lime&quot;&gt;Салатовый&lt;/span&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn&quot; data-site-accent=&quot;blue&quot;&gt;&lt;span class=&quot;seg-dot blue&quot;&gt;&lt;/span&gt;&lt;span data-i18n=&quot;accent.blue&quot;&gt;Синий&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;icon-ctrl-btn mobile-only&quot; id=&quot;mobileMenuBtn&quot; aria-label=&quot;Меню&quot;&gt;☰&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Мобильное выпадающее меню --&gt;
+    &lt;div class=&quot;mobile-drawer&quot; id=&quot;mobileNavDrawer&quot;&gt;
+      &lt;div id=&quot;mobileNavLinks&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;mobile-drawer-controls&quot; id=&quot;mobileDrawerSwitches&quot;&gt;
+        &lt;div class=&quot;site-seg-control&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn active&quot; data-site-theme=&quot;dark&quot; data-i18n=&quot;theme.dark&quot;&gt;Темная&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn&quot; data-site-theme=&quot;light&quot; data-i18n=&quot;theme.light&quot;&gt;Светлая&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;site-seg-control&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn active&quot; data-site-accent=&quot;lime&quot;&gt;&lt;span class=&quot;seg-dot lime&quot;&gt;&lt;/span&gt;&lt;span data-i18n=&quot;accent.lime&quot;&gt;Салатовый&lt;/span&gt;&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;site-seg-btn&quot; data-site-accent=&quot;blue&quot;&gt;&lt;span class=&quot;seg-dot blue&quot;&gt;&lt;/span&gt;&lt;span data-i18n=&quot;accent.blue&quot;&gt;Синий&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class=&quot;site-main&quot;&gt;
+    &lt;!-- ==================== 1. ГЛАВНАЯ СТРАНИЦА ==================== --&gt;
+    &lt;section class=&quot;page-section active&quot; id=&quot;sec-home&quot; data-section=&quot;home&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;hero-card&quot;&gt;
+          &lt;div class=&quot;hero-info&quot;&gt;
+            &lt;span class=&quot;pill-badge&quot; data-i18n=&quot;hero.pill&quot;&gt;XII КОНФЕРЕНЦИЯ • НИЖНИЙ НОВГОРОД&lt;/span&gt;
+            &lt;h1 class=&quot;hero-title&quot; data-i18n=&quot;hero.title&quot;&gt;Цифровая индустрия промышленной России&lt;/h1&gt;
+            &lt;p class=&quot;hero-desc&quot; data-i18n=&quot;hero.desc&quot;&gt;
+              Главный деловой форум по цифровой экономике, промышленному ИИ, кибербезопасности и технологическому суверенитету.
+            &lt;/p&gt;
+            &lt;div class=&quot;hero-actions&quot;&gt;
+              &lt;button type=&quot;button&quot; class=&quot;btn-primary&quot; data-nav=&quot;reports&quot; data-i18n=&quot;hero.btnReports&quot;&gt;Библиотека докладов&lt;/button&gt;
+              &lt;button type=&quot;button&quot; class=&quot;btn-secondary&quot; data-nav=&quot;guide&quot; data-i18n=&quot;hero.btnGuide&quot;&gt;Памятка участника&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class=&quot;countdown-panel&quot;&gt;
+            &lt;div class=&quot;countdown-head&quot;&gt;
+              &lt;span data-i18n=&quot;cd.title&quot;&gt;ДО ОТКРЫТИЯ КОНФЕРЕНЦИИ&lt;/span&gt;
+              &lt;span class=&quot;tz-tag&quot; data-i18n=&quot;tz.msk&quot;&gt;МСК (UTC+3)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;countdown-grid&quot;&gt;
+              &lt;div class=&quot;cd-box&quot;&gt;&lt;span id=&quot;cdDays&quot;&gt;000&lt;/span&gt;&lt;small data-i18n=&quot;cd.days&quot;&gt;ДНЕЙ&lt;/small&gt;&lt;/div&gt;
+              &lt;div class=&quot;cd-box&quot;&gt;&lt;span id=&quot;cdHours&quot;&gt;00&lt;/span&gt;&lt;small data-i18n=&quot;cd.hours&quot;&gt;ЧАСОВ&lt;/small&gt;&lt;/div&gt;
+              &lt;div class=&quot;cd-box&quot;&gt;&lt;span id=&quot;cdMins&quot;&gt;00&lt;/span&gt;&lt;small data-i18n=&quot;cd.mins&quot;&gt;МИНУТ&lt;/small&gt;&lt;/div&gt;
+              &lt;div class=&quot;cd-box&quot;&gt;&lt;span id=&quot;cdSecs&quot;&gt;00&lt;/span&gt;&lt;small data-i18n=&quot;cd.secs&quot;&gt;СЕКУНД&lt;/small&gt;&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;countdown-foot&quot; data-i18n=&quot;cd.foot&quot;&gt;Старт деловой программы: 31 мая 2027, 10:00 (МСК)&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- Блок актуальных новостей --&gt;
+        &lt;div class=&quot;section-head-row&quot;&gt;
+          &lt;h2 class=&quot;section-title&quot; data-i18n=&quot;home.newsTitle&quot;&gt;Актуальные новости&lt;/h2&gt;
+          &lt;button type=&quot;button&quot; class=&quot;link-more-btn&quot; data-nav=&quot;news&quot; data-i18n=&quot;home.allNews&quot;&gt;Все новости →&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;cards-grid-3&quot; id=&quot;homeNewsGrid&quot;&gt;&lt;/div&gt;
+
+        &lt;!-- Внешние сервисы: Прямой эфир и Интерактивная карта площадки --&gt;
+        &lt;div class=&quot;section-head-row&quot; style=&quot;margin-top: 36px;&quot;&gt;
+          &lt;div&gt;
+            &lt;h2 class=&quot;section-title&quot; data-i18n=&quot;home.servicesTitle&quot;&gt;Эфир и навигация по площадке&lt;/h2&gt;
+            &lt;p class=&quot;section-sub&quot; data-i18n=&quot;home.servicesSub&quot;&gt;Адаптивные встроенные сервисы трансляции и интерактивной карты павильонов&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;embeds-grid&quot;&gt;
+          &lt;!-- Виджет прямого эфира --&gt;
+          &lt;div class=&quot;embed-card&quot;&gt;
+            &lt;div class=&quot;embed-head&quot;&gt;
+              &lt;span class=&quot;live-indicator&quot;&gt;&lt;i class=&quot;live-dot&quot;&gt;&lt;/i&gt; &lt;span data-i18n=&quot;stream.live&quot;&gt;Пленарный зал&lt;/span&gt;&lt;/span&gt;
+              &lt;button type=&quot;button&quot; class=&quot;btn-secondary sm&quot; id=&quot;simulateStreamErrorBtn&quot; data-i18n=&quot;stream.testError&quot;&gt;Сбой потока&lt;/button&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;iframe-frame-box&quot; id=&quot;streamEmbedContainer&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- Виджет интерактивной карты --&gt;
+          &lt;div class=&quot;embed-card&quot;&gt;
+            &lt;div class=&quot;embed-head&quot;&gt;
+              &lt;span class=&quot;live-indicator&quot; data-i18n=&quot;map.title&quot;&gt;Интерактивная карта Нижегородской ярмарки&lt;/span&gt;
+              &lt;span class=&quot;tz-tag&quot; data-i18n=&quot;tz.msk&quot;&gt;МСК (UTC+3)&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;iframe-frame-box&quot;&gt;
+              &lt;div class=&quot;map-svg-wrap&quot;&gt;
+                &lt;svg viewBox=&quot;0 0 360 190&quot; class=&quot;map-svg&quot; role=&quot;img&quot; aria-label=&quot;Схема павильонов ЦИПР&quot;&gt;
+                  &lt;rect x=&quot;14&quot; y=&quot;18&quot; width=&quot;102&quot; height=&quot;72&quot; rx=&quot;12&quot; class=&quot;map-zone-rect&quot; data-zone=&quot;pav1&quot; /&gt;
+                  &lt;text x=&quot;65&quot; y=&quot;50&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; data-svg-text=&quot;map.svgPav1&quot;&gt;ПАВИЛЬОН №1&lt;/text&gt;
+                  &lt;text x=&quot;65&quot; y=&quot;65&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot; font-size=&quot;8.5&quot; data-svg-text=&quot;map.svgPav1Sub&quot;&gt;Пленарный зал&lt;/text&gt;
+
+                  &lt;rect x=&quot;129&quot; y=&quot;18&quot; width=&quot;102&quot; height=&quot;72&quot; rx=&quot;12&quot; class=&quot;map-zone-rect&quot; data-zone=&quot;main&quot; /&gt;
+                  &lt;text x=&quot;180&quot; y=&quot;50&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; data-svg-text=&quot;map.svgMain&quot;&gt;ГЛАВНЫЙ ДОМ&lt;/text&gt;
+                  &lt;text x=&quot;180&quot; y=&quot;65&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot; font-size=&quot;8.5&quot; data-svg-text=&quot;map.svgMainSub&quot;&gt;Трек «ИИ»&lt;/text&gt;
+
+                  &lt;rect x=&quot;244&quot; y=&quot;18&quot; width=&quot;102&quot; height=&quot;72&quot; rx=&quot;12&quot; class=&quot;map-zone-rect&quot; data-zone=&quot;pav2&quot; /&gt;
+                  &lt;text x=&quot;295&quot; y=&quot;50&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; font-size=&quot;10&quot; font-weight=&quot;700&quot; data-svg-text=&quot;map.svgPav2&quot;&gt;ПАВИЛЬОН №2&lt;/text&gt;
+                  &lt;text x=&quot;295&quot; y=&quot;65&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot; font-size=&quot;8.5&quot; data-svg-text=&quot;map.svgPav2Sub&quot;&gt;Кибербез / Выставка&lt;/text&gt;
+
+                  &lt;rect x=&quot;14&quot; y=&quot;106&quot; width=&quot;332&quot; height=&quot;64&quot; rx=&quot;12&quot; fill=&quot;rgba(255,255,255,0.03)&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.16&quot; /&gt;
+                  &lt;text x=&quot;180&quot; y=&quot;142&quot; text-anchor=&quot;middle&quot; fill=&quot;currentColor&quot; opacity=&quot;0.7&quot; font-size=&quot;9.5&quot; data-svg-text=&quot;map.svgSquare&quot;&gt;ЯРМАРОЧНАЯ ПЛОЩАДЬ • ШАТТЛЫ И РЕГИСТРАЦИЯ&lt;/text&gt;
+                &lt;/svg&gt;
+                &lt;p class=&quot;map-caption&quot; id=&quot;mapZoneCaption&quot;&gt;&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;map-zones-panel&quot;&gt;
+              &lt;div class=&quot;map-zones-head&quot;&gt;
+                &lt;span data-i18n=&quot;map.zonesTitle&quot;&gt;КОРПУСА И АДРЕСА ПЛОЩАДКИ&lt;/span&gt;
+                &lt;span class=&quot;tz-tag&quot; data-i18n=&quot;map.clickHint&quot;&gt;ВЫБЕРИТЕ КОРПУС&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div class=&quot;map-zones-list&quot; id=&quot;mapZonesList&quot;&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ==================== 2. НОВОСТИ ==================== --&gt;
+    &lt;section class=&quot;page-section&quot; id=&quot;sec-news&quot; data-section=&quot;news&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head-row&quot;&gt;
+          &lt;div&gt;
+            &lt;h1 class=&quot;section-title&quot; data-i18n=&quot;news.title&quot;&gt;Пресс-центр и новости&lt;/h1&gt;
+            &lt;p class=&quot;section-sub&quot; data-i18n=&quot;news.sub&quot;&gt;Официальные анонсы, релизы партнеров и итоги деловых треков&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;filter-toolbar&quot;&gt;
+            &lt;input type=&quot;search&quot; id=&quot;newsSearchInput&quot; class=&quot;search-input&quot; data-i18n-placeholder=&quot;news.searchPlaceholder&quot; placeholder=&quot;Поиск по новостям и тегам...&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;chips-row&quot; id=&quot;newsTagChips&quot; style=&quot;margin-bottom: 18px;&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn active&quot; data-tag=&quot;all&quot; data-i18n=&quot;news.tagAll&quot;&gt;Все&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn&quot; data-tag=&quot;program&quot; data-i18n=&quot;news.tagProgram&quot;&gt;Программа&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn&quot; data-tag=&quot;exhibition&quot; data-i18n=&quot;news.tagExhibition&quot;&gt;Выставка&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn&quot; data-tag=&quot;services&quot; data-i18n=&quot;news.tagServices&quot;&gt;Сервисы&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;cards-grid-2&quot; id=&quot;newsGrid&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ==================== 3. ДОКЛАДЫ ==================== --&gt;
+    &lt;section class=&quot;page-section&quot; id=&quot;sec-reports&quot; data-section=&quot;reports&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head-row&quot;&gt;
+          &lt;div&gt;
+            &lt;h1 class=&quot;section-title&quot; data-i18n=&quot;reports.title&quot;&gt;Библиотека докладов&lt;/h1&gt;
+            &lt;p class=&quot;section-sub&quot; data-i18n=&quot;reports.sub&quot;&gt;Материалы выступлений с распределением по трекам и темам&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;filter-toolbar&quot;&gt;
+            &lt;input type=&quot;search&quot; id=&quot;reportSearchInput&quot; class=&quot;search-input&quot; data-i18n-placeholder=&quot;reports.searchPlaceholder&quot; placeholder=&quot;Поиск по названию доклада или спикеру...&quot; /&gt;
+            &lt;select id=&quot;reportTrackSelect&quot; class=&quot;select-input&quot;&gt;
+              &lt;option value=&quot;all&quot; data-i18n=&quot;common.allTracks&quot;&gt;Все треки&lt;/option&gt;
+              &lt;option value=&quot;ai&quot;&gt;Промышленный ИИ&lt;/option&gt;
+              &lt;option value=&quot;cyber&quot;&gt;Кибербезопасность&lt;/option&gt;
+              &lt;option value=&quot;cloud&quot;&gt;Облака и Платформы&lt;/option&gt;
+              &lt;option value=&quot;digital&quot;&gt;Цифровые двойники&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;cards-grid-2&quot; id=&quot;reportsGrid&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ==================== 3.1 ДЕТАЛЬНАЯ СТРАНИЦА ДОКЛАДА ==================== --&gt;
+    &lt;section class=&quot;page-section&quot; id=&quot;sec-report-detail&quot; data-section=&quot;report-detail&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;report-detail-topbar&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;btn-secondary sm&quot; id=&quot;backToReportsBtn&quot; data-i18n=&quot;reportDetail.back&quot;&gt;← Назад к докладам&lt;/button&gt;
+          &lt;span class=&quot;tz-tag&quot; id=&quot;reportDetailMetaTop&quot; data-i18n=&quot;tz.msk&quot;&gt;МСК (UTC+3)&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;article class=&quot;report-detail-card&quot; id=&quot;reportDetailContainer&quot;&gt;&lt;/article&gt;
+
+        &lt;div class=&quot;section-head-row&quot; style=&quot;margin-top: 32px;&quot;&gt;
+          &lt;h2 class=&quot;section-title&quot; data-i18n=&quot;reportDetail.relatedTitle&quot;&gt;Другие доклады трека&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;cards-grid-2&quot; id=&quot;relatedReportsGrid&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ==================== 4. ГАЛЕРЕИ ==================== --&gt;
+    &lt;section class=&quot;page-section&quot; id=&quot;sec-galleries&quot; data-section=&quot;galleries&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;section-head-row&quot;&gt;
+          &lt;div&gt;
+            &lt;h1 class=&quot;section-title&quot; data-i18n=&quot;galleries.title&quot;&gt;Фотогалереи конференции&lt;/h1&gt;
+            &lt;p class=&quot;section-sub&quot; data-i18n=&quot;galleries.sub&quot;&gt;Вложенные фотоальбомы по дням, залам и выставке Decipraland&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;chips-row&quot; id=&quot;galleryFilterChips&quot; style=&quot;margin-bottom: 18px;&quot;&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn active&quot; data-gtrack=&quot;all&quot; data-i18n=&quot;galleries.filterAll&quot;&gt;Все альбомы&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn&quot; data-gtrack=&quot;day1&quot; data-i18n=&quot;galleries.filterDay1&quot;&gt;День 1 • Пленарный&lt;/button&gt;
+          &lt;button type=&quot;button&quot; class=&quot;chip-btn&quot; data-gtrack=&quot;art&quot; data-i18n=&quot;galleries.filterArt&quot;&gt;Выставка Decipraland&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;cards-grid-3&quot; id=&quot;galleriesGrid&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- ==================== 5. ПАМЯТКА УЧАСТНИКА ==================== --&gt;
+    &lt;section class=&quot;page-section&quot; id=&quot;sec-guide&quot; data-section=&quot;guide&quot;&gt;
+      &lt;div class=&quot;container&quot;&gt;
+        &lt;div class=&quot;guide-hero&quot;&gt;
+          &lt;span class=&quot;pill-badge&quot; data-i18n=&quot;guide.pill&quot;&gt;СПЕЦРАЗДЕЛ • ПАМЯТКА УЧАСТНИКА&lt;/span&gt;
+          &lt;h1 data-i18n=&quot;guide.title&quot;&gt;Памятка участника ЦИПР 2027&lt;/h1&gt;
+          &lt;p data-i18n=&quot;guide.sub&quot;&gt;
+            Пошаговая инструкция по получению бейджа, логистике, доступу в павильоны и сервисам на площадке.
+          &lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;cards-grid-2&quot; id=&quot;guideCardsGrid&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- STICKY BOTTOM FOOTER --&gt;
+  &lt;footer class=&quot;site-footer&quot;&gt;
+    &lt;div class=&quot;container footer-inner&quot;&gt;
+      &lt;div class=&quot;footer-col&quot;&gt;
+        &lt;h4 id=&quot;footerTitle&quot;&gt;ЦИПР 2027 • Нижний Новгород&lt;/h4&gt;
+        &lt;p id=&quot;footerAddr&quot;&gt;Нижегородская ярмарка, ул. Совнаркомовская, 13 • Все расписания по МСК (UTC+3)&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;footer-col&quot;&gt;
+        &lt;h4 id=&quot;footerLinksTitle&quot;&gt;Разделы портала&lt;/h4&gt;
+        &lt;div class=&quot;footer-links&quot; id=&quot;footerLinks&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;footer-col&quot;&gt;
+        &lt;h4 id=&quot;footerContactsTitle&quot;&gt;Пресс-служба и поддержка&lt;/h4&gt;
+        &lt;p id=&quot;footerContacts&quot;&gt;info@cipr.ru • +7 (831) 200-00-27 • Круглосуточная поддержка в дни форума&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- МОДАЛЬНОЕ ОКНО ПРОСМОТРА НОВОСТИ / АЛЬБОМА --&gt;
+  &lt;div class=&quot;modal-backdrop&quot; id=&quot;modalBackdrop&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;site-modal&quot; id=&quot;articleModal&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+    &lt;div class=&quot;modal-top&quot;&gt;
+      &lt;span class=&quot;pill-badge&quot; id=&quot;articleModalBadge&quot;&gt;МАТЕРИАЛ&lt;/span&gt;
+      &lt;button type=&quot;button&quot; class=&quot;icon-ctrl-btn&quot; id=&quot;closeArticleModalBtn&quot; aria-label=&quot;Закрыть&quot;&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;modal-body&quot; id=&quot;articleModalBody&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- ВСТРОЕННЫЙ ЧАТ-БОТ ПОДДЕРЖКИ --&gt;
+  &lt;button type=&quot;button&quot; class=&quot;chatbot-fab&quot; id=&quot;chatbotToggleBtn&quot;&gt;
+    &lt;span class=&quot;fab-dot&quot;&gt;●&lt;/span&gt;
+    &lt;span data-i18n=&quot;bot.fab&quot;&gt;Помощник&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;div class=&quot;chatbot-panel&quot; id=&quot;chatbotPanel&quot;&gt;
+    &lt;div class=&quot;chatbot-head&quot;&gt;
+      &lt;div&gt;
+        &lt;strong data-i18n=&quot;bot.title&quot;&gt;Чат-бот поддержки ЦИПР&lt;/strong&gt;
+        &lt;span data-i18n=&quot;bot.status&quot;&gt;Онлайн • Время МСК (UTC+3)&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;button type=&quot;button&quot; class=&quot;icon-ctrl-btn&quot; id=&quot;closeChatbotBtn&quot; aria-label=&quot;Закрыть&quot;&gt;✕&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;chatbot-messages&quot; id=&quot;chatbotMessages&quot;&gt;
+      &lt;div class=&quot;bot-msg&quot; data-i18n=&quot;bot.welcome&quot;&gt;
+        Здравствуйте! Подскажу расписание шаттлов, порядок получения бейджа и расположение павильонов.
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;form class=&quot;chatbot-form&quot; id=&quot;chatbotForm&quot;&gt;
+      &lt;input type=&quot;text&quot; id=&quot;chatbotInput&quot; data-i18n-placeholder=&quot;bot.placeholder&quot; placeholder=&quot;Задайте вопрос...&quot; /&gt;
+      &lt;button type=&quot;submit&quot;&gt;→&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+
+  &lt;script src=&quot;../site/js/site.js&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;
+    const mobileLinks = document.getElementById(&#x27;mobileNavLinks&#x27;);
+    const accountLink = document.createElement(&#x27;a&#x27;);
+    accountLink.className = &#x27;nav-item-btn&#x27;;
+    accountLink.href = &#x27;cipr.html&#x27;;
+    accountLink.target = &#x27;_parent&#x27;;
+    accountLink.textContent = &#x27;Личный кабинет&#x27;;
+    accountLink.style.lineHeight = &quot;normal&quot;;
+    accountLink.style.textAlign = &#x27;center&#x27;;
+    accountLink.style.textDecoration = &#x27;none&#x27;;
+
+    new MutationObserver(() =&gt; {
+      if (!mobileLinks.contains(accountLink)) mobileLinks.append(accountLink);
+    }).observe(mobileLinks, { childList: true });
+    mobileLinks.append(accountLink);
+  &lt;/script&gt;
+
+  &lt;script&gt;
+    function getSitePlayerIcons() {
+  return {
+    pause: `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;rect x=&quot;6&quot; y=&quot;4&quot; width=&quot;4&quot; height=&quot;16&quot; rx=&quot;1.2&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;4&quot; width=&quot;4&quot; height=&quot;16&quot; rx=&quot;1.2&quot;/&gt;&lt;/svg&gt;`,
+    play: `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;currentColor&quot;&gt;&lt;polygon points=&quot;6 4 20 12 6 20 6 4&quot;/&gt;&lt;/svg&gt;`,
+    expand: `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;/&gt;&lt;polyline points=&quot;9 21 3 21 3 15&quot;/&gt;&lt;line x1=&quot;21&quot; y1=&quot;3&quot; x2=&quot;14&quot; y2=&quot;10&quot;/&gt;&lt;line x1=&quot;3&quot; y1=&quot;21&quot; x2=&quot;10&quot; y2=&quot;14&quot;/&gt;&lt;/svg&gt;`,
+    collapse: `&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;&lt;polyline points=&quot;4 14 10 14 10 20&quot;/&gt;&lt;polyline points=&quot;20 10 14 10 14 4&quot;/&gt;&lt;line x1=&quot;14&quot; y1=&quot;10&quot; x2=&quot;21&quot; y2=&quot;3&quot;/&gt;&lt;line x1=&quot;3&quot; y1=&quot;21&quot; x2=&quot;10&quot; y2=&quot;14&quot;/&gt;&lt;/svg&gt;`
+  };
+}
+
+
+    const renderSiteStream = renderStreamEmbed;
+    const viewerLabels = { ru: &#x27;1 420 смотрят&#x27;, en: &#x27;1,420 watching&#x27;, zh: &#x27;1,420 人观看&#x27; };
+
+    renderStreamEmbed = function () {
+      const box = document.getElementById(&#x27;streamEmbedContainer&#x27;);
+      const focused = document.activeElement;
+      const focusId = box.contains(focused) ? focused.id : &#x27;&#x27;;
+      const focusQuality = box.contains(focused) ? focused.dataset.quality : &#x27;&#x27;;
+
+      renderSiteStream();
+
+      const expanded = SITE_STATE.streamExpanded &amp;&amp; !SITE_STATE.streamBroken;
+      if (document.documentElement.classList.contains(&#x27;site-stream-expanded&#x27;) !== expanded) {
+        document.documentElement.classList.toggle(&#x27;site-stream-expanded&#x27;, expanded);
+        parent.postMessage({ type: &#x27;cipr-stream-layout&#x27;, expanded }, &#x27;*&#x27;);
+      }
+      if (SITE_STATE.streamBroken) return;
+
+      const lang = SITE_STATE.lang;
+      const ui = LANG_CONFIG[lang].ui;
+      const icons = getSitePlayerIcons();
+      const pause = box.querySelector(&#x27;#toggleStreamPauseBtn&#x27;);
+      const expand = document.getElementById(&#x27;toggleStreamExpandBtn&#x27;);
+      const controls = expand.closest(&#x27;.stream-controls-bar&#x27;);
+      const qualities = controls.querySelector(&#x27;.quality-segmented&#x27;);
+      const title = box.querySelector(&#x27;.stream-placeholder p&#x27;).textContent;
+      const quality = SITE_STATE.streamQuality === &#x27;auto&#x27; ? &#x27;Auto&#x27; : SITE_STATE.streamQuality;
+
+      pause.className = expand.className = &#x27;player-icon-btn&#x27;;
+      pause.setAttribute(&#x27;aria-label&#x27;, ui[SITE_STATE.streamPaused ? &#x27;stream.resume&#x27; : &#x27;stream.pause&#x27;]);
+      expand.setAttribute(&#x27;aria-label&#x27;, ui[expanded ? &#x27;stream.collapse&#x27; : &#x27;stream.expand&#x27;]);
+      expand.setAttribute(&#x27;aria-expanded&#x27;, String(expanded));
+      pause.innerHTML = SITE_STATE.streamPaused ? icons.play : icons.pause;
+      expand.innerHTML = expanded ? icons.collapse : icons.expand;
+      qualities.className = &#x27;player-quality-group&#x27;;
+      qualities.querySelectorAll(&#x27;button&#x27;).forEach(button =&gt; {
+        button.classList.replace(&#x27;quality-btn&#x27;, &#x27;quality-pill&#x27;);
+        if (button.dataset.quality === &#x27;auto&#x27;) button.textContent = &#x27;Auto&#x27;;
+        button.setAttribute(&#x27;aria-pressed&#x27;, String(button.classList.contains(&#x27;active&#x27;)));
+      });
+
+      box.innerHTML = `
+        &lt;div class=&quot;live-player-stage ${SITE_STATE.streamPaused ? &#x27;paused&#x27; : &#x27;&#x27;}&quot;&gt;
+          &lt;div class=&quot;player-top-hud&quot;&gt;
+            &lt;div&gt;
+              &lt;span class=&quot;player-live-badge&quot;&gt;&lt;span class=&quot;live-dot&quot;&gt;&lt;/span&gt;LIVE • ${quality}&lt;/span&gt;
+              ${expanded ? &#x27;&lt;h2 class=&quot;fullscreen-live-title&quot;&gt;&lt;/h2&gt;&#x27; : &#x27;&#x27;}
+            &lt;/div&gt;
+            &lt;span class=&quot;player-viewers-chip&quot;&gt;👁 ${viewerLabels[lang]}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;player-center-visual&quot;&gt;
+            &lt;div class=&quot;audio-equalizer&quot; aria-hidden=&quot;true&quot;&gt;
+              &lt;span class=&quot;eq-bar&quot;&gt;&lt;/span&gt;&lt;span class=&quot;eq-bar&quot;&gt;&lt;/span&gt;&lt;span class=&quot;eq-bar&quot;&gt;&lt;/span&gt;
+              &lt;span class=&quot;eq-bar&quot;&gt;&lt;/span&gt;&lt;span class=&quot;eq-bar&quot;&gt;&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;span class=&quot;player-feed-caption&quot;&gt;${ui[&#x27;stream.timeRange&#x27;]}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;player-bottom-controls&quot;&gt;&lt;div class=&quot;player-actions&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;/div&gt;`;
+      if (expanded) box.querySelector(&#x27;.fullscreen-live-title&#x27;).textContent = title;
+      box.querySelector(&#x27;.player-actions&#x27;).append(pause, expand);
+      box.querySelector(&#x27;.player-bottom-controls&#x27;).append(qualities);
+      controls.remove();
+
+      const replacement = focusId ? document.getElementById(focusId)
+        : [...qualities.children].find(button =&gt; button.dataset.quality === focusQuality);
+      replacement?.focus({ preventScroll: true });
+    };
+
+    document.addEventListener(&#x27;keydown&#x27;, event =&gt; {
+      if (event.key === &#x27;Escape&#x27; &amp;&amp; SITE_STATE.streamExpanded) {
+        SITE_STATE.streamExpanded = false;
+        renderStreamEmbed();
+      }
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+      <div class="home-indicator" id="iosHomeIndicator" aria-hidden="true"></div>
+    </main>
+  </div>
+  <script>
+    const frame = document.getElementById('iosDeviceFrame');
+    const site = frame.querySelector('.ios-site');
+    window.addEventListener('message', event => {
+      if (event.source === site.contentWindow && event.data?.type === 'cipr-stream-layout') {
+        frame.classList.toggle('site-landscape', event.data.expanded === true);
+      }
+    });
+
+    const clock = document.getElementById('iosClock');
+    const timeFormat = new Intl.DateTimeFormat('ru', { hour: '2-digit', minute: '2-digit' });
+    function updateClock() {
+      clock.textContent = timeFormat.format(new Date());
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+  </script>
+</body>
+</html>

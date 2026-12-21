@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЦИПР — Вход в приложение участника</title>
+  <script src="js/portfolio-embed.js"></script>
+  <script defer src="js/neural-background.js?v=2"></script>
+  <script defer src="js/neuron-cursor.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app-login.css" />
+  <link rel="stylesheet" href="css/portfolio-stage.css" />
+  <link rel="stylesheet" href="css/neuron-cursor.css" />
+  <link rel="stylesheet" href="../scrollbars.css" />
+</head>
+<body>
+  <div class="device-stage">
+    <div class="phone-frame" id="phoneFrame">
+      <!-- Dynamic Island & iOS Status Bar -->
+      <div class="phone-status-bar">
+        <span class="status-time">09:41</span>
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="status-icons">
+          <span class="signal-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span class="status-net">5G</span>
+          <span class="status-battery">94</span>
+        </div>
+      </div>
+
+      <!-- Экран входа внутри смартфона -->
+      <div class="phone-screen" id="phoneScreen">
+        <header class="app-login-topbar">
+          <div class="brand-link">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H6a2 2 0 0 0-2 2v2" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+                <path d="M16 20h2a2 2 0 0 0 2-2v-2" />
+                <circle cx="12" cy="12" r="2.8" fill="var(--accent)" stroke="none" />
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">ЦИПР</div>
+              <div class="brand-sub" data-i18n="brandSub">Приложение участника</div>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <div class="segmented-control" role="group" aria-label="Язык">
+              <button type="button" class="seg-btn active" data-login-lang="ru" onclick="setLoginLang('ru')">RU</button>
+              <button type="button" class="seg-btn" data-login-lang="en" onclick="setLoginLang('en')">EN</button>
+              <button type="button" class="seg-btn" data-login-lang="zh" onclick="setLoginLang('zh')">ZH</button>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Тема">
+              <button type="button" class="seg-btn active" data-theme-val="dark" onclick="setLoginTheme('dark')" title="Темная тема" aria-label="Темная тема">☾</button>
+              <button type="button" class="seg-btn" data-theme-val="light" onclick="setLoginTheme('light')" title="Светлая тема" aria-label="Светлая тема">☀</button>
+            </div>
+
+            <div class="segmented-control" role="group" aria-label="Цвет акцента">
+              <button type="button" class="seg-btn active" data-accent-val="lime" onclick="setLoginAccent('lime')" title="Салатовый" aria-label="Салатовый">
+                <span class="dot lime"></span>
+              </button>
+              <button type="button" class="seg-btn" data-accent-val="blue" onclick="setLoginAccent('blue')" title="Синий" aria-label="Синий">
+                <span class="dot blue"></span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="app-login-main">
+          <div class="login-card">
+            <div class="card-meta-row">
+              <span class="tz-pill">
+                <span class="tz-dot"></span>
+                <span data-i18n="accessBadge">КАБИНЕТ УЧАСТНИКА • МСК (UTC+3)</span>
+              </span>
+            </div>
+
+            <h1 class="login-title" data-i18n="title">Вход в приложение ЦИПР</h1>
+            <p class="login-subtitle" data-i18n="subtitle">
+              Авторизация участников конференции ЦИПР 2027 для доступа к QR-бейджу, программе и бирже контактов
+            </p>
+
+            <div class="auth-mode-tabs" role="tablist">
+              <button type="button" class="auth-mode-btn active" data-auth-mode="password" onclick="setAuthMode('password')" data-i18n="tabPass">
+                Логин и пароль
+              </button>
+              <button type="button" class="auth-mode-btn" data-auth-mode="code" onclick="setAuthMode('code')" data-i18n="tabCode">
+                Код на почту
+              </button>
+            </div>
+
+            <form class="login-form" onsubmit="handleParticipantLogin(event)">
+              <div class="field-group">
+                <label class="field-label" for="loginEmail" data-i18n="emailLabel">Электронная почта</label>
+                <input id="loginEmail" type="email" class="field-input" value="a.smirnov@technoprom.ru" required />
+              </div>
+
+              <div class="field-group" id="passwordFieldGroup">
+                <label class="field-label" for="loginPassword" data-i18n="passLabel">Пароль</label>
+                <div class="pass-wrap">
+                  <input id="loginPassword" type="password" class="field-input" value="CiprPass#2027" />
+                  <button type="button" class="btn-eye" onclick="togglePasswordVisibility()" aria-label="Показать пароль">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group hidden" id="codeFieldGroup">
+                <label class="field-label" for="loginOtpCode" data-i18n="codeLabel">Одноразовый код из письма (6 цифр)</label>
+                <div class="code-input-row">
+                  <input id="loginOtpCode" type="text" inputmode="numeric" maxlength="6" class="field-input" placeholder="000000" />
+                  <button type="button" id="sendCodeBtn" class="btn-send-code" onclick="triggerSendCode()" data-i18n="sendCode">
+                    Отправить код
+                  </button>
+                </div>
+              </div>
+
+              <div id="loginErrorBox" class="login-error hidden" role="alert"></div>
+
+              <button type="submit" class="btn-submit" data-i18n="submitBtn">Войти</button>
+            </form>
+
+            <div class="card-footer-row">
+              <a href="site.html" class="back-portal-link" data-i18n="backLink">← Вернуться на сайт</a>
+            </div>
+          </div>
+        </main>
+
+        <div class="home-indicator-bar" aria-hidden="true">
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Экранная клавиатура iOS 27.0 (Liquid Glass) -->
+      <div class="ios-keyboard" id="iosKeyboard" aria-label="Клавиатура iOS 27.0">
+        <div class="ios-kb-toolbar">
+          <div class="ios-kb-suggestions" id="iosKbSuggestions">
+            <button type="button" class="ios-kb-chip" data-insert="a.smirnov@technoprom.ru">a.smirnov@technoprom.ru</button>
+            <button type="button" class="ios-kb-chip" data-insert="@cipr.ru">@cipr.ru</button>
+            <button type="button" class="ios-kb-chip" data-insert=".ru">.ru</button>
+          </div>
+          <button type="button" class="ios-kb-done" id="iosKbDoneBtn" onclick="hideIosKeyboard()">Готово</button>
+        </div>
+
+        <!-- Буквенная раскладка (EN / RU) -->
+        <div class="ios-kb-alpha" id="iosKbAlpha">
+          <div class="ios-kb-row" id="iosKbRow1"></div>
+          <div class="ios-kb-row" id="iosKbRow2"></div>
+          <div class="ios-kb-row" id="iosKbRow3"></div>
+          <div class="ios-kb-row ios-kb-bottom-row">
+            <button type="button" class="ios-key ios-key-fn" id="iosKbModeSwitch" onclick="toggleIosNumericLayer()">123</button>
+            <button type="button" class="ios-key ios-key-fn" id="iosKbGlobeBtn" onclick="cycleIosKeyboardLayout()" title="Сменить язык клавиатуры">🌐</button>
+            <button type="button" class="ios-key ios-key-space" id="iosKbSpaceBtn" onclick="handleIosKeyPress(' ')">пробел</button>
+            <button type="button" class="ios-key ios-key-fn" onclick="handleIosKeyPress('@')">@</button>
+            <button type="button" class="ios-key ios-key-return" id="iosKbReturnBtn" onclick="handleIosReturn()">Ввод</button>
+          </div>
+        </div>
+
+        <!-- Цифровая клавиатура для 6-значного кода -->
+        <div class="ios-kb-numpad hidden" id="iosKbNumpad">
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('1')"><span>1</span><small>&nbsp;</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('2')"><span>2</span><small>ABC</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('3')"><span>3</span><small>DEF</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('4')"><span>4</span><small>GHI</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('5')"><span>5</span><small>JKL</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('6')"><span>6</span><small>MNO</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('7')"><span>7</span><small>PQRS</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('8')"><span>8</span><small>TUV</small></button>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('9')"><span>9</span><small>WXYZ</small></button>
+          <div class="ios-num-spacer"></div>
+          <button type="button" class="ios-num-key" onclick="handleIosKeyPress('0')"><span>0</span></button>
+          <button type="button" class="ios-num-key ios-num-del" onclick="handleIosBackspace()" aria-label="Удалить">⌫</button>
+        </div>
+
+        <div class="ios-kb-dock">
+          <span class="ios-kb-mic" aria-hidden="true">🎤</span>
+          <div class="home-indicator"></div>
+          <span class="ios-kb-os-tag">iOS 27.0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app-login.js"></script>
+</body>
+</html>

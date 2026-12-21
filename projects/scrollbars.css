@@ -1,0 +1,8 @@
+/* Keep the portfolio frame's native resize handle available. */
+*:not(.frame) {
+  scrollbar-width: none;
+}
+
+*:not(.frame)::-webkit-scrollbar {
+  display: none;
+}

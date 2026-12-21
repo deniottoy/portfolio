@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark" data-accent="lime">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ЦИПР — Мобильное приложение участника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="js/portfolio-embed.js"></script>
+  <script defer src="js/neural-background.js?v=2"></script>
+  <script defer src="js/neuron-cursor.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/portfolio-stage.css" />
+  <link rel="stylesheet" href="css/neuron-cursor.css" />
+  <link rel="stylesheet" href="../scrollbars.css" />
+</head>
+<body>
+  <div class="device-stage">
+    <main class="ios-frame" id="iosDeviceFrame" aria-label="ЦИПР iOS 27.0">
+
+      <!-- ==================== iOS 27.0 STATUS BAR & DYNAMIC ISLAND ==================== -->
+      <header class="ios-status-bar">
+        <span class="status-time" id="iosClock">09:41</span>
+        <div class="dynamic-island" aria-hidden="true">
+          <span class="island-camera"></span>
+        </div>
+        <div class="status-icons" aria-hidden="true">
+          <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
+          <span class="wifi-label">5G</span>
+          <span class="battery-27">94</span>
+        </div>
+      </header>
+
+      <!-- ==================== TOP NAVIGATION BAR (LIQUID GLASS) ==================== -->
+      <nav class="top-nav-bar" id="topNavBar">
+        <div class="nav-brand-block">
+          <button class="nav-back-btn hidden" id="navBackBtn" aria-label="Назад">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <span class="cipr-mark" id="ciprBrandMark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 4H6a2 2 0 0 0-2 2v2"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+              <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
+              <path d="M16 20h2a2 2 0 0 0 2-2v-2"/>
+              <circle cx="12" cy="12" r="2.8" fill="var(--accent)" stroke="none"/>
+            </svg>
+          </span>
+          <div class="nav-title-wrap">
+            <h1 class="nav-title" id="screenTitle" data-i18n="tabs.feed">Лента</h1>
+            <span class="nav-subtitle" id="screenSubtitle" data-i18n="nav.location">НИЖНИЙ НОВГОРОД • ЯРМАРКА</span>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button class="glass-icon-btn" id="openInfoBtn" aria-label="Инфоцентр" title="Инфоцентр и площадка">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <line x1="12" y1="11" x2="12" y2="16" />
+              <circle cx="12" cy="8" r="0.8" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button class="glass-icon-btn" id="openNotificationsBtn" aria-label="Уведомления">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+
+          <button class="glass-icon-btn" id="openQrBadgeBtn" aria-label="QR-бейдж участника">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ==================== ОБЛАСТЬ ПРОКРУТКИ ЭКРАНОВ ==================== -->
+      <div class="main-scroll" id="mainScroll">
+
+        <!-- 1. ЭКРАН: ЛЕНТА СОБЫТИЙ -->
+        <section class="screen active" id="screen-feed" data-screen="feed">
+          <article class="featured-editorial-card">
+            <div class="featured-top-row">
+              <span class="live-pill">
+                <span class="pulse-dot"></span>
+                <span data-i18n="feed.liveTag">ПЛЕНАРНАЯ СЕССИЯ • 11:00</span>
+              </span>
+              <span class="hall-tag">ЗАЛ №1</span>
+            </div>
+            <h2 class="featured-title" data-i18n="feed.featuredTitle">Цифровая независимость: архитектура промышленного будущего</h2>
+            <p class="featured-desc" data-i18n="feed.featuredDesc">Ключевые выступления лидеров ИТ-отрасли, презентация новых индустриальных платформ и подписание соглашений.</p>
+            <div class="featured-footer">
+              <div class="speaker-cluster">
+                <span class="speaker-chip">АС</span>
+                <span class="speaker-chip">ЕК</span>
+                <span class="speaker-chip">ДМ</span>
+                <span class="speaker-more" data-i18n="feed.speakersCount">+6 спикеров</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button class="live-watch-btn" id="watchPlenaryLiveBtn" type="button">
+                  <span>▶</span>
+                  <span data-i18n="live.watchBtn">Эфир</span>
+                </button>
+                <button class="accent-pill-btn saved" id="bookmarkFeaturedBtn" type="button">
+                  <span data-i18n="feed.inSchedule">В расписании</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <div class="editorial-filters" id="feedFilters">
+            <button class="filter-chip active" data-feed-filter="all" data-i18n="feed.filterAll">Все материалы</button>
+            <button class="filter-chip" data-feed-filter="pinned" data-i18n="feed.filterPinned">Важное</button>
+            <button class="filter-chip" data-feed-filter="program" data-i18n="feed.filterProgram">Программа</button>
+            <button class="filter-chip" data-feed-filter="art" data-i18n="feed.filterArt">Decipraland</button>
+          </div>
+
+          <div class="feed-list" id="newsFeedList"></div>
+        </section>
+
+        <!-- 2. ЭКРАН: ДЕЛОВАЯ ПРОГРАММА -->
+        <section class="screen" id="screen-program" data-screen="program">
+          <div class="search-bar-glass">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input type="text" id="programSearchInput" data-i18n-placeholder="program.searchPlaceholder" placeholder="Сессия, спикер или зал..." />
+            <button class="clear-input-btn hidden" id="clearProgramSearchBtn" aria-label="Очистить">✕</button>
+          </div>
+
+          <div class="ios-segmented-control four-cols" id="programDaySegmented">
+            <div class="segment-thumb" id="programDayThumb"></div>
+            <button class="segment-btn active" data-day="day1" data-i18n="program.day1">День 1</button>
+            <button class="segment-btn" data-day="day2" data-i18n="program.day2">День 2</button>
+            <button class="segment-btn" data-day="day3" data-i18n="program.day3">День 3</button>
+            <button class="segment-btn" data-day="favorites">
+              <span data-i18n="program.favoritesTab">Избранное</span>
+              <span class="mini-counter" id="favoritesCounter">2</span>
+            </button>
+          </div>
+
+          <div class="editorial-filters" id="programTrackFilters">
+            <button class="filter-chip active" data-track="all" data-i18n="program.trackAll">Все треки</button>
+            <button class="filter-chip" data-track="plenary" data-i18n="program.trackPlenary">Пленарные</button>
+            <button class="filter-chip" data-track="ai" data-i18n="program.trackAi">ИИ и данные</button>
+            <button class="filter-chip" data-track="industry" data-i18n="program.trackInd">Индустрия 4.0</button>
+            <button class="filter-chip" data-track="cyber" data-i18n="program.trackCyber">Кибербез</button>
+          </div>
+
+          <div class="feed-list" id="programSessionsList"></div>
+        </section>
+
+        <!-- 2.1 ОТДЕЛЬНАЯ СТРАНИЦА СЕССИИ И СПИКЕРОВ -->
+        <section class="screen" id="screen-session-detail" data-screen="session-detail">
+          <div id="sessionDetailContent"></div>
+        </section>
+
+        <!-- 3. ЭКРАН: БИРЖА ДЕЛОВЫХ КОНТАКТОВ -->
+        <section class="screen" id="screen-exchange" data-screen="exchange">
+          <div class="search-bar-glass">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input type="text" id="exchangeSearchInput" data-i18n-placeholder="exchange.searchPlaceholder" placeholder="Имя, компания или компетенция..." />
+            <button class="clear-input-btn hidden" id="clearSearchBtn" aria-label="Очистить">✕</button>
+          </div>
+
+          <div class="ios-segmented-control three-cols" id="exchangeSegmented">
+            <div class="segment-thumb" id="exchangeSegmentThumb"></div>
+            <button class="segment-btn active" data-segment="catalog" data-i18n="exchange.tabCatalog">Участники</button>
+            <button class="segment-btn" data-segment="requests">
+              <span data-i18n="exchange.tabRequests">Запросы</span>
+              <span class="mini-counter" id="requestsCounter">2</span>
+            </button>
+            <button class="segment-btn" data-segment="meetings">
+              <span data-i18n="exchange.tabMeetings">Встречи</span>
+              <span class="mini-counter" id="meetingsCounter">1</span>
+            </button>
+          </div>
+
+          <div class="editorial-filters" id="industryFilters">
+            <button class="filter-chip active" data-industry="all" data-i18n="exchange.indAll">Все отрасли</button>
+            <button class="filter-chip" data-industry="ai" data-i18n="exchange.indAi">ИИ и данные</button>
+            <button class="filter-chip" data-industry="fin" data-i18n="exchange.indFin">Финтех</button>
+            <button class="filter-chip" data-industry="ind" data-i18n="exchange.indInd">Промтех</button>
+            <button class="filter-chip" data-industry="sec" data-i18n="exchange.indSec">Кибербез</button>
+          </div>
+
+          <div class="members-list" id="exchangeList"></div>
+        </section>
+
+        <!-- 4. ЭКРАН: ЧАТЫ И СООБЩЕНИЯ -->
+        <section class="screen" id="screen-chats" data-screen="chats">
+          <div class="search-bar-glass">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input type="text" id="chatSearchInput" data-i18n-placeholder="chats.searchPlaceholder" placeholder="Поиск по сообщениям..." />
+          </div>
+
+          <div class="chat-list" id="chatList"></div>
+        </section>
+
+        <!-- 4.1 ПОЛНОЭКРАННАЯ СТРАНИЦА ДИАЛОГА ЧАТА (ВМЕСТО ШТОРКИ) -->
+        <section class="screen chat-room-screen" id="screen-chat-room" data-screen="chat-room">
+          <div class="chat-room-header">
+            <div class="chat-peer-head">
+              <div class="chat-room-avatar" id="chatRoomAvatar">МК</div>
+              <div>
+                <h3 class="chat-room-name" id="chatRoomName">Мария Ковалева</h3>
+                <span class="chat-room-sub" id="chatRoomSub">В сети • СберТех</span>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="sheet-close-btn" id="chatScheduleMeetingBtn" title="Назначить встречу">📅</button>
+              <button type="button" class="sheet-close-btn" id="chatSafetyMenuBtn" title="Пожаловаться или заблокировать">•••</button>
+            </div>
+          </div>
+
+          <div class="chat-messages-area" id="chatMessagesArea"></div>
+
+          <form class="chat-composer" id="chatComposerForm">
+            <input type="text" id="chatMessageInput" data-i18n-placeholder="chats.inputPlaceholder" placeholder="Сообщение..." autocomplete="off" />
+            <button type="submit" class="send-msg-btn" aria-label="Отправить">↑</button>
+          </form>
+        </section>
+
+        <!-- 5. ЭКРАН: ИНФОЦЕНТР И ПЛОЩАДКА -->
+        <section class="screen" id="screen-info" data-screen="info">
+          <div class="venue-hero-card">
+            <div class="venue-header">
+              <span class="venue-kicker" data-i18n="info.venueLabel">ПЛОЩАДКА КОНФЕРЕНЦИИ</span>
+              <span class="venue-status" data-i18n="info.openStatus">ОТКРЫТО • 09:00–21:00</span>
+            </div>
+            <h2 class="venue-title" data-i18n="info.venueName">Нижегородская ярмарка</h2>
+            <p class="venue-address" data-i18n="info.venueAddress">ул. Совнаркомовская, 13 • Павильоны 1, 2 и Главный ярмарочный дом</p>
+            <div class="venue-quick-grid">
+              <button class="venue-action-tile" id="openMapSheetBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                  <line x1="8" y1="2" x2="8" y2="18" />
+                  <line x1="16" y1="6" x2="16" y2="22" />
+                </svg>
+                <span data-i18n="info.mapBtn">Схема павильонов</span>
+              </button>
+              <button class="venue-action-tile" id="openSupportChatBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+                <span data-i18n="info.supportBtn">Служба заботы</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="section-heading-row">
+            <span class="section-label" data-i18n="info.faqHeading">СПРАВОЧНИК УЧАСТНИКА</span>
+          </div>
+
+          <div class="faq-list" id="faqAccordionList"></div>
+        </section>
+
+        <!-- 6. ЭКРАН: ПРОФИЛЬ И НАСТРОЙКИ -->
+        <section class="screen" id="screen-profile" data-screen="profile">
+          <div class="profile-hero-card">
+            <div class="profile-identity">
+              <div class="profile-avatar-lg">АС</div>
+              <div class="profile-meta">
+                <span class="package-pill" data-i18n="profile.packageTag">ПАКЕТ «БИЗНЕС»</span>
+                <h2 class="profile-name-main">Смирнов Александр Викторович</h2>
+                <span class="profile-id-sub">ID: 8492-CIPR • VERIFIED</span>
+              </div>
+            </div>
+
+            <div class="profile-quick-actions">
+              <button class="primary-qr-btn" id="profileQrTrigger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <path d="M14 14h7v7h-7z" />
+                </svg>
+                <span data-i18n="profile.showBadgeBtn">QR-бейдж</span>
+              </button>
+              <button class="secondary-action-btn" id="profileInfoTrigger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="11" x2="12" y2="16" />
+                  <circle cx="12" cy="8" r="0.8" fill="currentColor" />
+                </svg>
+                <span data-i18n="profile.infoCenterBtn">Инфоцентр</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Баннер Геймификации и баллов -->
+          <button type="button" class="gamification-banner-card" id="openQuestsScreenBtn">
+            <div class="gami-banner-left">
+              <span class="gami-kicker" data-i18n="gami.bannerKicker">АКТИВНОСТЬ НА ПЛОЩАДКЕ</span>
+              <div class="gami-score-row">
+                <span class="gami-score-num" id="profilePointsCounter">340</span>
+                <span class="gami-score-unit" data-i18n="gami.pointsUnit">БАЛЛОВ ЦИПР</span>
+              </div>
+              <span class="gami-banner-sub" data-i18n="gami.bannerHint">QR-квесты, опросы и обмен контактами →</span>
+            </div>
+            <div class="gami-banner-right">
+              <span class="gami-trophy-badge">⚡</span>
+              <span class="gami-progress-tag" id="gamiCompletedCount">2/5</span>
+            </div>
+          </button>
+
+          <!-- Блок 1: Синхронизируемые данные бейджа -->
+          <div class="settings-group">
+            <div class="group-header-row">
+              <span class="group-title" data-i18n="profile.badgeSection">ДАННЫЕ НА БЕЙДЖЕ</span>
+              <span class="sync-indicator" id="badgeSyncStatus">
+                <span class="sync-dot"></span>
+                <span id="badgeSyncText">SYNCED</span>
+              </span>
+            </div>
+            <div class="ios-list-card">
+              <label class="ios-field-row">
+                <span class="field-label" data-i18n="profile.companyLabel">Организация</span>
+                <input type="text" id="badgeCompanyInput" class="ios-text-input" value="ООО «ТехноПром Цифра»" />
+              </label>
+              <label class="ios-field-row">
+                <span class="field-label" data-i18n="profile.positionLabel">Должность</span>
+                <input type="text" id="badgeRoleInput" class="ios-text-input" value="Директор по продукту" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Блок 2: Настройки публичного профиля Биржи контактов -->
+          <div class="settings-group">
+            <div class="group-header-row">
+              <span class="group-title" data-i18n="profile.publicSection">ПУБЛИЧНЫЙ ПРОФИЛЬ НА БИРЖЕ</span>
+            </div>
+            <div class="ios-list-card">
+              <div class="ios-setting-row">
+                <div class="setting-text">
+                  <span class="row-title" data-i18n="profile.visibleInExchange">Видимость в каталоге</span>
+                  <span class="row-desc" data-i18n="profile.visibleDesc">Другие участники могут находить вас и отправлять запросы</span>
+                </div>
+                <label class="ios-switch">
+                  <input type="checkbox" id="exchangeVisibilityToggle" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+              <label class="ios-field-row">
+                <span class="field-label" data-i18n="profile.bioLabel">О себе и интересы</span>
+                <textarea id="profileBioInput" class="ios-textarea" rows="2">Цифровые платформы, промышленный ИИ, B2B-интеграции и облачная инфраструктура.</textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Блок 3: Системные настройки iOS 27 (Тема, Акцент, Язык, Уведомления) -->
+          <div class="settings-group">
+            <div class="group-header-row">
+              <span class="group-title" data-i18n="profile.appSettings">НАСТРОЙКИ ПРИЛОЖЕНИЯ</span>
+            </div>
+            <div class="ios-list-card">
+              <div class="ios-setting-row">
+                <div class="setting-text">
+                  <span class="row-title" data-i18n="settings.themeTitle">Оформление</span>
+                  <span class="row-desc" data-i18n="settings.themeDesc">Цветовая схема интерфейса</span>
+                </div>
+                <div class="mini-segmented" id="themeSelector">
+                  <button class="mini-seg-btn active" data-theme-val="dark" data-i18n="settings.themeDark">Темная</button>
+                  <button class="mini-seg-btn" data-theme-val="light" data-i18n="settings.themeLight">Светлая</button>
+                </div>
+              </div>
+
+              <div class="ios-setting-row">
+                <div class="setting-text">
+                  <span class="row-title" data-i18n="settings.accentTitle">Акцентный цвет</span>
+                  <span class="row-desc" data-i18n="settings.accentDesc">Выделение активных элементов</span>
+                </div>
+                <div class="accent-swatches" id="accentSelector">
+                  <button class="accent-swatch active" data-accent-val="lime" aria-label="Салатовый">
+                    <span class="swatch-dot lime"></span>
+                    <span data-i18n="settings.accentLime">Салатовый</span>
+                  </button>
+                  <button class="accent-swatch" data-accent-val="blue" aria-label="Синий">
+                    <span class="swatch-dot blue"></span>
+                    <span data-i18n="settings.accentBlue">Синий</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="ios-setting-row">
+                <div class="setting-text">
+                  <span class="row-title" data-i18n="settings.langTitle">Язык интерфейса</span>
+                  <span class="row-desc" data-i18n="settings.langDesc">Контент ленты и навигация</span>
+                </div>
+                <div class="mini-segmented" id="langSelector">
+                  <button class="mini-seg-btn active" data-lang-val="ru">RU</button>
+                  <button class="mini-seg-btn" data-lang-val="en">EN</button>
+                </div>
+              </div>
+
+              <div class="ios-setting-row">
+                <div class="setting-text">
+                  <span class="row-title" data-i18n="settings.pushTitle">Push-уведомления</span>
+                  <span class="row-desc" data-i18n="settings.pushDesc">Новые сообщения, запросы и анонсы</span>
+                </div>
+                <label class="ios-switch">
+                  <input type="checkbox" id="pushNotificationsToggle" checked />
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Блок 4: Черный список и безопасность -->
+          <div class="settings-group">
+            <div class="group-header-row">
+              <span class="group-title" data-i18n="safety.blockedSection">ЧЕРНЫЙ СПИСОК</span>
+              <span class="section-label" id="blockedCountLabel">0</span>
+            </div>
+            <div class="ios-list-card" id="blockedUsersList"></div>
+          </div>
+        </section>
+
+        <!-- 7. ОТДЕЛЬНАЯ СТРАНИЦА: КВЕСТЫ И ГЕЙМИФИКАЦИЯ -->
+        <section class="screen" id="screen-quests" data-screen="quests">
+          <div id="questsScreenContent"></div>
+        </section>
+
+      </div>
+
+      <!-- ==================== iOS 27.0 FLOATING LIQUID GLASS TAB BAR ==================== -->
+      <nav class="liquid-tab-dock" id="liquidTabDock" aria-label="Основная навигация">
+        <div class="liquid-tab-bar" role="tablist">
+          <div class="tab-active-pill" id="tabActivePill"></div>
+
+          <button class="tab-item active" role="tab" aria-selected="true" data-target="feed">
+            <span class="tab-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="2" />
+                <rect x="14" y="3" width="7" height="7" rx="2" />
+                <rect x="3" y="14" width="7" height="7" rx="2" />
+                <rect x="14" y="14" width="7" height="7" rx="2" />
+              </svg>
+            </span>
+            <span class="tab-label" data-i18n="tabs.feed">Лента</span>
+          </button>
+
+          <button class="tab-item" role="tab" aria-selected="false" data-target="program">
+            <span class="tab-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="17" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+            </span>
+            <span class="tab-label" data-i18n="tabs.program">Программа</span>
+          </button>
+
+          <button class="tab-item" role="tab" aria-selected="false" data-target="exchange">
+            <span class="tab-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="7" r="3.5" />
+                <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
+                <circle cx="17.5" cy="9" r="2.5" />
+                <path d="M16 14.5a5 5 0 0 1 5.5 5" />
+              </svg>
+            </span>
+            <span class="tab-label" data-i18n="tabs.exchange">Биржа</span>
+          </button>
+
+          <button class="tab-item" role="tab" aria-selected="false" data-target="chats">
+            <span class="tab-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span class="tab-badge" id="chatsUnreadBadge">3</span>
+            </span>
+            <span class="tab-label" data-i18n="tabs.chats">Чаты</span>
+          </button>
+
+          <button class="tab-item" role="tab" aria-selected="false" data-target="profile">
+            <span class="tab-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+              </svg>
+            </span>
+            <span class="tab-label" data-i18n="tabs.profile">Профиль</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- ==================== ЭКРАННАЯ КЛАВИАТУРА iOS 27.0 (LIQUID GLASS) ==================== -->
+      <div class="ios-keyboard" id="iosKeyboard" aria-label="Клавиатура iOS 27.0">
+        <div class="ios-kb-toolbar">
+          <div class="ios-kb-suggestions" id="iosKbSuggestions"></div>
+          <button type="button" class="ios-kb-done" id="iosKbDoneBtn">Готово</button>
+        </div>
+
+        <div class="ios-kb-alpha" id="iosKbAlpha">
+          <div class="ios-kb-row" id="iosKbRow1"></div>
+          <div class="ios-kb-row" id="iosKbRow2"></div>
+          <div class="ios-kb-row" id="iosKbRow3"></div>
+          <div class="ios-kb-row ios-kb-bottom-row">
+            <button type="button" class="ios-key ios-key-fn" id="iosKbModeSwitch">123</button>
+            <button type="button" class="ios-key ios-key-fn" id="iosKbGlobeBtn" title="Сменить раскладку">🌐</button>
+            <button type="button" class="ios-key ios-key-space" id="iosKbSpaceBtn">пробел</button>
+            <button type="button" class="ios-key ios-key-fn" id="iosKbCommaBtn">,</button>
+            <button type="button" class="ios-key ios-key-return" id="iosKbReturnBtn">Ввод</button>
+          </div>
+        </div>
+
+        <div class="ios-kb-dock">
+          <span class="ios-kb-mic" aria-hidden="true">🎤</span>
+          <div class="ios-kb-home-pill"></div>
+          <span class="ios-kb-os-tag">iOS 27.0</span>
+        </div>
+      </div>
+
+      <div class="home-indicator" id="iosHomeIndicator" aria-hidden="true"></div>
+
+      <!-- ==================== iOS 27.0 MODAL BOTTOM SHEETS ==================== -->
+      <div class="sheet-backdrop" id="sheetBackdrop"></div>
+
+      <!-- Шторка 0: Push-центр уведомлений -->
+      <aside class="ios-bottom-sheet tall-sheet" id="notificationsSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="notif.sheetKicker">ЦЕНТР УВЕДОМЛЕНИЙ</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="btn-meeting-sm" id="markAllNotifReadBtn" data-i18n="notif.markAllRead">Прочитать все</button>
+            <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+          </div>
+        </div>
+        <div class="sheet-scroll-body" id="notificationsSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 1: Электронный QR-бейдж -->
+      <aside class="ios-bottom-sheet" id="qrBadgeSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="qr.kicker">ПРОПУСК НА ПЛОЩАДКУ</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="qr-pass-card">
+          <div class="qr-pass-top">
+            <span>ЦИПР • 2027</span>
+            <span class="qr-package-pill">ПАКЕТ «БИЗНЕС»</span>
+          </div>
+          <div class="qr-matrix-box" id="qrSvgContainer"></div>
+          <h3 class="qr-holder-name">Смирнов Александр</h3>
+          <p class="qr-holder-org" id="qrPassCompany">ООО «ТехноПром Цифра»</p>
+          <p class="qr-holder-role" id="qrPassRole">Директор по продукту</p>
+          <div class="qr-pass-footer">
+            <span>ID: 8492-CIPR</span>
+            <span class="qr-status-live" data-i18n="qr.activeStatus">● АКТИВЕН</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Шторка 1.5: Прямой эфир (LIVE Stream Player) -->
+      <aside class="ios-bottom-sheet" id="liveStreamSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="live.sheetKicker">ПРЯМОЙ ЭФИР • ЦИПР LIVE</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="liveStreamSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 1.8: Интерактив Квеста / QR-сканера -->
+      <aside class="ios-bottom-sheet" id="questActionSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" id="questSheetKicker">КВЕСТ ЦИПР</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="questSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 2: Карточка участника Биржи -->
+      <aside class="ios-bottom-sheet" id="participantSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="exchange.profileKicker">КАРТОЧКА УЧАСТНИКА</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="participantSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 2.5: Назначение деловой встречи -->
+      <aside class="ios-bottom-sheet tall-sheet" id="meetingSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="meeting.sheetKicker">НАЗНАЧЕНИЕ ВСТРЕЧИ</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="meetingSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 3: Чтение новости -->
+      <aside class="ios-bottom-sheet" id="articleSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" id="articleSheetKicker">МАТЕРИАЛ</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="articleSheetBody"></div>
+      </aside>
+
+      <!-- Шторка 5: Жалоба и блокировка участника -->
+      <aside class="ios-bottom-sheet" id="safetyActionSheet" aria-hidden="true">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-header">
+          <span class="sheet-kicker" data-i18n="safety.sheetKicker">БЕЗОПАСНОСТЬ И МОДЕРАЦИЯ</span>
+          <button class="sheet-close-btn" data-close-sheet aria-label="Закрыть">✕</button>
+        </div>
+        <div class="sheet-scroll-body" id="safetySheetBody"></div>
+      </aside>
+
+      <!-- Уведомление iOS Toast -->
+      <div class="ios-toast" id="iosToast" role="status" aria-live="polite">
+        <span class="toast-dot"></span>
+        <span id="iosToastText">Сохранено</span>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
