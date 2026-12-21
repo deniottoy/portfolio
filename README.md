@@ -2,6 +2,8 @@
 
 Портфолио UX/UI-дизайнера со знанием AI. Версия 2.1.0 включает проекты для B2B SaaS, финтеха и мобильных приложений, интерактивные прототипы, раздел о дизайнере и опыт работы.
 
+**[Открыть портфолио](https://deniottoy.github.io/portfolio/)**
+
 ## Запуск
 
 Сайт создан на HTML, CSS и JavaScript без сборщика. Откройте `index.html` в браузере или запустите локальный сервер из корня проекта.
@@ -23,7 +25,7 @@ python3 -m http.server 8000
 
 ## GitHub Pages
 
-Сайт готов к публикации из корня ветки `main`. После загрузки репозитория в GitHub откройте **Settings → Pages**, выберите **Deploy from a branch**, ветку `main` и папку `/(root)`, затем сохраните настройки. [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+Сайт опубликован на GitHub Pages из корня ветки `main`. Изменения в этой ветке автоматически обновляют опубликованную версию. [Документация GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
 ## Материалы и источники
 
