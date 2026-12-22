@@ -482,10 +482,15 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
   }
 }
 @container (max-width: 900px) {
- .layout { overflow-y: auto; align-content: start; }
+ .layout {
+   --portfolio-stacked: 1;
+   grid-template-columns: 1fr;
+   grid-template-rows: max-content minmax(100%, max-content);
+   overflow-y: auto;
+   align-content: start;
+ }
  .media { overflow: visible; }
- .layout { grid-template-columns: 1fr; }
- #about-me.layout { grid-template-rows: auto max-content; }
+ #about-me.layout { grid-template-rows: max-content max-content; }
  #about-me .about-media { overflow: visible; }
  .project { position: static; height: auto; overflow: visible; }
  .project-code { display: none; }
@@ -533,6 +538,12 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
 @container (max-width: 520px) {
   .header, .footer { --left-inset: 15px; --right-inset: 12px; }
   .nav a { padding: 0 10px; }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .footer-role { text-align: left; }
 }
 @container (901px <= width <= 1100px) {
   .project-copy { font-size: 12px; }
@@ -790,9 +801,7 @@ body:has(#project-06:not([hidden])) {
   flex-shrink: 0;
 }
 @container (max-width: 900px) {
-  .case-frame { height: 75dvh; }
-  .moex-media { height: auto; aspect-ratio: 4 / 3; }
-  #project-05.layout { grid-template-rows: auto 100%; }
+  .moex-media { height: auto; aspect-ratio: 4 / 3; align-self: start; }
   .cipr-media { overflow: hidden; }
   .cipr-media .case-frame { height: 100%; }
 }

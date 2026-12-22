@@ -37,19 +37,19 @@ moexViewport.observe(moexMedia);
 window.addEventListener('blur', hideSiteCursor);
 
 const ciprFrame = document.querySelector('#project-05 .case-frame');
-const ciprOrigin = location.protocol === 'file:' ? 'null' : location.origin;
-const ciprTargetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+const portfolioOrigin = location.protocol === 'file:' ? 'null' : location.origin;
+const portfolioTargetOrigin = location.protocol === 'file:' ? '*' : location.origin;
 const hexColor = /^#[0-9a-f]{6}$/i;
 
 function connectCipr() {
   ciprFrame.contentWindow.postMessage({
     type: 'cipr-portfolio-connect',
     stageHeight: initialContentHeight
-  }, ciprTargetOrigin);
+  }, portfolioTargetOrigin);
 }
 
 window.addEventListener('message', event => {
-  if (event.source !== ciprFrame.contentWindow || event.origin !== ciprOrigin) return;
+  if (event.source !== ciprFrame.contentWindow || event.origin !== portfolioOrigin) return;
   if (event.data?.type === 'cipr-portfolio-ready') {
     connectCipr();
     return;
@@ -172,6 +172,45 @@ for (const media of [coverHover, coverReducedMotion]) {
 
 const frame = document.querySelector('.frame');
 const projectPages = [...document.querySelectorAll('[data-project]')];
+const caseScrollFrames = [...frame.querySelectorAll('.case-frame')];
+
+function sendCaseScrollState(caseFrame) {
+  const layout = caseFrame.closest('.layout');
+  const stacked = !layout.hidden && getComputedStyle(layout).getPropertyValue('--portfolio-stacked').trim() === '1';
+  const up = stacked ? Math.max(0, layout.scrollTop) : 0;
+  const down = stacked ? Math.max(0, layout.scrollHeight - layout.clientHeight - up) : 0;
+  caseFrame.contentWindow?.postMessage({ type: 'portfolio-scroll-state', up, down }, portfolioTargetOrigin);
+}
+
+function syncCaseScrollStates() {
+  for (const caseFrame of caseScrollFrames) sendCaseScrollState(caseFrame);
+}
+
+const caseScrollObserver = new ResizeObserver(syncCaseScrollStates);
+caseScrollObserver.observe(frame);
+for (const caseFrame of caseScrollFrames) {
+  caseFrame.addEventListener('load', () => sendCaseScrollState(caseFrame));
+  const layout = caseFrame.closest('.layout');
+  layout.addEventListener('scroll', () => sendCaseScrollState(caseFrame), { passive: true });
+  caseScrollObserver.observe(layout.querySelector('.project'));
+  caseScrollObserver.observe(caseFrame.closest('.media'));
+}
+
+window.addEventListener('message', event => {
+  if (event.origin !== portfolioOrigin) return;
+  const type = event.data?.type;
+  if (type !== 'portfolio-scroll-ready' && type !== 'portfolio-scroll') return;
+  const caseFrame = caseScrollFrames.find(item => event.source === item.contentWindow);
+  if (!caseFrame) return;
+  const layout = caseFrame.closest('.layout');
+  const delta = event.data.delta;
+  if (type === 'portfolio-scroll' && Number.isFinite(delta) && !layout.hidden &&
+      getComputedStyle(layout).getPropertyValue('--portfolio-stacked').trim() === '1') {
+    layout.scrollTop += delta;
+  }
+  sendCaseScrollState(caseFrame);
+});
+
 const projectGrid = document.querySelector('#projects');
 const aboutPage = document.querySelector('#about-me');
 const navLinks = [...document.querySelectorAll('.nav a')];
@@ -398,6 +437,7 @@ function showPage() {
     active.scrollTop = 0;
     active.querySelector('.media').scrollTop = 0;
   }
+  syncCaseScrollStates();
   if (active === aboutPage) {
     syncAboutTagGap();
     syncAboutToolsViewport();
