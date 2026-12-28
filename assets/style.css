@@ -377,7 +377,7 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
   width: 40px;
   height: 40px;
 }
-.about-tool-logos .about-tool-figma { padding: 2px; }
+.about-tool-logos .about-tool-inset { padding: 2px; }
 .about-tool-logos img {
   display: block;
   width: 100%;
