@@ -410,6 +410,7 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
 }
 .about-icon-flow { --icon-image: url('../projects/about-me/icons/user-flows.png'); }
 .about-icon-check { --icon-image: url('../projects/about-me/icons/compliance.png'); }
+.about-icon-system { --icon-image: url('../projects/about-me/icons/design-system.svg'); }
 .about-icon-ai { --icon-image: url('../projects/about-me/icons/ai-design.png'); }
 .about-icon-editor { --icon-image: url('../projects/about-me/icons/editor.png'); }
 .about-activity-icon::before,
@@ -428,7 +429,8 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
     animation-timing-function: ease-in-out;
     animation-fill-mode: both;
   }
-  .about-icon-flow.is-icon-animating::before { animation-name: about-flow-dim; }
+  .about-icon-flow.is-icon-animating::before,
+  .about-icon-system.is-icon-animating::before { animation-name: about-icon-dim; }
   .about-icon-flow.is-icon-animating::after {
     content: '';
     animation-name: about-flow-reveal;
@@ -458,7 +460,7 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
     clip-path: polygon(62% 58%, 94% 72%, 94% 100%, 60% 100%);
     animation-name: about-editor-blink;
   }
-  @keyframes about-flow-dim {
+  @keyframes about-icon-dim {
     0%, 100% { opacity: 1; }
     40%, 65% { opacity: .55; }
   }
