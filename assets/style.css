@@ -286,9 +286,29 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
   font-weight: 800;
   text-transform: uppercase;
 }
-.about-more-work, .about-contacts {
+.about-portfolio-download, .about-more-work, .about-contacts {
   display: grid;
   gap: calc(3 * var(--gap));
+}
+.about-pdf-link {
+  justify-self: start;
+  padding: calc(2 * var(--gap)) calc(4 * var(--gap));
+  border: 1px solid currentColor;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-pdf-link:hover {
+    background: var(--black);
+    color: var(--paper);
+    border-color: var(--black);
+  }
+}
+.about-pdf-link:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 2px;
 }
 .about-work-links {
   display: flex;
