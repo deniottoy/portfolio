@@ -138,10 +138,10 @@ body { margin: 0; height: 100dvh; display: grid; grid-template: minmax(0, 1fr) /
   height: calc(100% - var(--header-height) - var(--footer-height) - 2 * var(--gap));
 }
 .layout { display: grid; grid-template-columns: var(--project-panel-width) minmax(0, 1fr); gap: var(--gap); }
-.project { height: 100%; position: static; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; }
+.project { --project-title-top-gap: calc(5 * var(--gap)); height: 100%; position: static; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; }
 .project-code { flex: 0 0 21%; display:flex; align-items:center; padding: 0 9%; color: var(--yellow); font-size: clamp(70px, 8.5vw, 170px); font-weight: 900; line-height: .8; letter-spacing: -.08em; }
 .panel { flex: 1; min-height: 320px; background: var(--paper); display: flex; flex-direction: column; }
-.title { min-height: 37%; display: flex; align-items: center; padding: 30px 9%; }
+.title { min-height: 37%; display: flex; align-items: center; padding: var(--project-title-top-gap) 9% 30px; }
 [data-project]:not(#about-me) .title { min-height: 0; padding-bottom: calc(3 * var(--gap)); }
 h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-title-max, 42px)); line-height: 1.06; font-weight: 400; text-transform: uppercase; overflow-wrap: anywhere; }
 #project { --project-title-max: 40px; }
@@ -290,25 +290,30 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
   display: grid;
   gap: calc(3 * var(--gap));
 }
-.about-pdf-link {
+.pdf-download-link {
+  --pdf-link-color: var(--black);
+  --pdf-link-hover-text: var(--paper);
   justify-self: start;
   padding: calc(2 * var(--gap)) calc(4 * var(--gap));
-  border: 1px solid currentColor;
-  color: inherit;
+  border: 1px solid var(--pdf-link-color);
+  color: var(--pdf-link-color);
   font-size: 12px;
   font-weight: 800;
+  line-height: 1.5;
   text-decoration: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  .about-pdf-link:hover {
-    background: var(--black);
-    color: var(--paper);
-    border-color: var(--black);
+  .pdf-download-link:hover {
+    background: var(--pdf-link-color);
+    color: var(--pdf-link-hover-text);
   }
 }
-.about-pdf-link:focus-visible {
-  outline: 2px solid var(--black);
+.pdf-download-link:focus-visible {
+  outline: 2px solid var(--pdf-link-color);
   outline-offset: 2px;
+}
+.project-copy > .pdf-download-link {
+  margin-block: calc(var(--project-title-top-gap) - var(--gap)) calc(3 * var(--gap));
 }
 .about-work-links {
   display: flex;
@@ -517,7 +522,7 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
  .project { position: static; height: auto; overflow: visible; }
  .project-code { display: none; }
  .panel { min-height: 345px; }
- .title { min-height: 122px; padding: 30px 5%; }
+ .title { min-height: 122px; padding: var(--project-title-top-gap) 5% 30px; }
  h1 { font-size: clamp(27px,4.2cqw,var(--project-title-max,42px)); }
  .details { min-height: 220px; padding: 0 5%; }
  .placeholder-link { height: 36px; width: 175px; margin-top: 44px; font-size: 11px; }
@@ -756,7 +761,12 @@ body:has(#project-02:not([hidden])) {
 .frame:has(#project-02:not([hidden]), #project-03:not([hidden]), #project-04:not([hidden])) { background: var(--black); }
 #project-02 .project-code { color: var(--lottery-lavender); }
 #project-02 .panel, #project-04 .panel { background: var(--black); color: var(--paper); }
+#project-02 .title { flex-shrink: 0; }
 #project-02 .page-arrow { background: var(--yellow); color: var(--paper); }
+#project-02 .pdf-download-link {
+  --pdf-link-color: var(--lottery-lavender);
+  --pdf-link-hover-text: var(--black);
+}
 body:has(#project-03:not([hidden])) {
   --paper: var(--moex-paper);
   --black: var(--moex-ink);
