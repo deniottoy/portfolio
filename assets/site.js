@@ -439,6 +439,10 @@ function showPage() {
   }
   syncCaseScrollStates();
   if (active === aboutPage) {
+    for (const image of aboutPage.querySelectorAll('img[data-src]')) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
     syncAboutTagGap();
     syncAboutToolsViewport();
     aboutTools.scrollTop = 0;

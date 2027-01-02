@@ -625,30 +625,30 @@ h1 { margin: 0; max-width: 100%; font-size: clamp(31px, 3.35vw, var(--project-ti
   background: var(--cover-surface) var(--cover-image) center / cover no-repeat;
 }
 .psa-tile {
-  --cover-image: url("../cover/psa.png");
+  --cover-image: url("../cover/psa.webp");
 }
 .lottery-tile {
   --cover-surface: var(--lottery-ink);
   --cover-accent: var(--lottery-purple);
   --cover-muted: var(--lottery-shade);
   --cover-focus: var(--lottery-lavender);
-  --cover-image: url("../cover/lottery.png");
+  --cover-image: url("../cover/lottery.webp");
 }
 .moex-tile {
-  --cover-image: url("../cover/moex.png");
+  --cover-image: url("../cover/moex.webp");
   --cover-piece-accent: #FF0508;
 }
 .ingrad-tile {
-  --cover-image: url("../cover/ingrad.png");
+  --cover-image: url("../cover/ingrad.webp");
   --cover-piece-accent: var(--ingrad-accent);
 }
 .cipr-tile {
-  --cover-image: url("../cover/cipr.png");
+  --cover-image: url("../cover/cipr.webp");
   --cover-surface: var(--cipr-stage);
   --cover-accent: #B8FF2C;
 }
 .neo-tile {
-  --cover-image: url("../cover/neo-design-system.png");
+  --cover-image: url("../cover/neo-design-system.webp");
   --cover-surface: var(--neo-ink);
   --cover-muted: var(--neo-surface);
   --cover-accent: var(--neo-highlight);
